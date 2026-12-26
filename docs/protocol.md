@@ -1,6 +1,6 @@
 # Experimental protocol
 
-This is an exploratory pilot. The proposed second-sensor test has not been scored. The starter uses only public, prerecorded tables. The research question concerns **access to a dot rule through a constrained readout**.
+This is an exploratory pilot. The [second-sensor study](icub.md) is reported separately. Both analyses use public, prerecorded data. The research question concerns **access to a dot rule through a constrained readout**.
 
 ## 1. What counts as an example
 

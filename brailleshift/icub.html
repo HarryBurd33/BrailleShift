@@ -1,0 +1,103 @@
+#icub .hero{padding-bottom:32px}
+#icub .dark h3{font-size:1.6rem;margin-bottom:4px}
+#icub .dark small{margin:4px 0 14px}
+#icub .panel h3{margin-bottom:14px}
+#icub .bar{gap:10px}
+#icub .result{margin-top:12px}
+#icub .summaryline{flex-wrap:wrap}
+#icub .badge{display:inline-block;color:#993b16;background:#fee5d6;padding:6px 10px;border-radius:5px;font:600 .8rem var(--mono);margin-top:16px}
+#icub .igroup{display:grid;align-items:center;grid-template-columns:49px 1fr 45px;gap:8px;font:600 14px var(--mono);padding:7px 0}
+.igroup b{text-align:right}
+.igroup div{height:17px;position:relative;background:#24484d;border-radius:2px}
+.igroup i{height:13px;position:absolute;top:2px;background:var(--mint)}
+.igroup div:after{content:"";height:17px;width:1px;left:50%;position:absolute;background:white}
+#icub .dark .tiny{margin:12px 0 0}
+#icub .itrace{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+#icub .itrace div{padding:13px;background:var(--frost);border-radius:6px}
+#icub .itrace b{display:block;font-size:1.55rem;line-height:1.3;letter-spacing:-.03em;color:var(--teal)}
+#icub .itrace small{margin:0}
+#icub .emph td{font-weight:650;color:var(--teal);background:var(--frost)}
+#icub .cy{margin-top:18px;padding:20px 0 28px;border-bottom:1px solid #adc2bc}
+#icub .tactile{font-size:14px;max-width:94ch}
+@media(max-width:520px){#icub h1{font-size:2.3rem}#icub .dark h3{font-size:1.25rem} #icub .itrace div{padding:9px} #icub .itrace small{font-size:10px}}
+<!-- PART -->
+<section id="icub">
+<div class="hero">
+<div><div class="eyebrow">iCub &nbsp; / &nbsp; 3,200 tactile scans &nbsp; / &nbsp; 16 letters</div>
+<h1>Does relative timing help a robot read Braille?</h1>
+<p class="lead">We tested whether exactly one of two dots was raised on unfamiliar letters. Centering the timestamps kept predictions stable when the clock shifted. On the original scans, accuracy fell from 51.16% to 50.78%.</p>
+<div class="badge">Primary hypothesis unsupported</div>
+</div>
+<div class="dark">
+<div class="bar"><small>Correct XOR predictions</small><select id="ref" aria-label="Select a comparison model"><option value="G">vs global time</option><option value="AT">vs raw timing</option><option value="A">vs amount only</option></select></div>
+<h3 id="gap" aria-live="polite"></h3>
+<p class="tiny">Centered timing minus selected model · 800 tests per group</p>
+<div id="igroup" style="margin-top:15px"></div>
+<p class="tiny" id="icount"></p>
+</div>
+</div>
+<div class="split" style="margin-top:0">
+<div class="panel"><div class="bar"><h3>Do the two bits transfer?</h3><select id="dotpair" aria-label="Target dots"><option value="24">2 + 4 · primary</option><option value="23">2 + 3</option><option value="25">2 + 5</option><option value="34">3 + 4</option><option value="35">3 + 5</option><option value="45">4 + 5</option></select></div>
+<div id="itest"></div>
+<p class="tiny space" id="inote"></p>
+<p class="tiny">XOR means exactly one dot is raised. Joint accuracy requires the second bit, indicating both dots are raised, to be right too. Each model trained on 12 letters and predicted four unseen letters per fold. A constant pair of 1 and 0 scores 50% on both metrics.</p></div>
+<div class="panel"><div class="bar"><h3>Where did answers change?</h3><select id="iletter" aria-label="Select a letter"><option value="all">All letters</option></select></div>
+<p class="tiny" id="iversus"></p><div id="iedits" class="itrace" aria-live="polite"></div>
+<p class="tiny space">The best baseline tie went to global time by the rule set before scoring. The centered model needed 160 more correct XOR answers, wins in at least three groups and at most 64 fewer correct joint answers.</p>
+<div class="result"><strong>Observed against global time</strong><br>12 fewer XOR answers correct, one group won and 80 fewer joint answers correct.</div>
+</div></div>
+<div class="split">
+<div class="panel"><div class="bar"><h3>Move the test clock</h3><select id="iclock" aria-label="Clock offset"><option value="100">+100 ms</option><option value="-100">−100 ms</option></select></div>
+<p class="tiny">Exploratory check on dots 2 and 4. Shift every test timestamp, preserving all sensor values and the fitted weights.</p>
+<div id="istress" class="space"></div><p class="tiny space">Relative time subtracts the same offset it receives. The amount of change alone is also invariant. Stable decisions can still be wrong.</p></div>
+<div class="panel"><h3>A prediction that cannot be right</h3>
+<p>The first held-out A has neither target dot raised. Both scores cleared 0.5, predicting that exactly one dot and both dots were raised at once.</p>
+<div id="ifail" class="itrace"></div>
+<p class="tiny space">Of 12 sensing elements, the fourth recorded zero change. Relative to its training mean this added 0.164 to the XOR score. The third element added 0.150 to the carry score through its amount of change. These are contributions to a fitted score, with no causal interpretation.</p>
+</div></div>
+<div class="cy"><p class="tiny tactile">The experiment uses 200 scans per letter from <a href="https://zenodo.org/records/7050094">Müller-Cleve and IIT’s Tactile Braille Letters Dataset</a> (2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Derived features and scores by BrailleShift. The earlier Bristol experiment below motivated the idea. Every iCub model was fitted from scratch. <a href="#bristol">Explore the organoid pilot ↓</a></p></div>
+</section>
+<!-- PART -->
+<script type="application/json" id="icub-data">__ICUB__</script>
+<script>
+(()=>{
+const study=JSON.parse($("icub-data").textContent);
+const names={A:"Amount",G:"Global time",AT:"Amount + raw time",AD:"Amount + centered time",AD_perm:"Permuted control"};
+const percent=x=>(100*x).toFixed(2)+"%";
+const signed=x=>x>0?"+"+x:String(x).replace("-","−");
+const num=x=>x.toLocaleString("en-US");
+function showPairs(){
+ const pair=$("dotpair").value;
+ const scores=study.pairs[pair];
+ $("itest").innerHTML=table(["Features","XOR","Joint"],entries(names).map(([k,l])=>[l,percent(scores[k].xor),percent(scores[k].joint)]));
+ $("itest").querySelectorAll("tbody tr")[3].className="emph";
+ $("inote").textContent=pair==="24"?"Primary comparison. The two leading baselines tied at 1,637 correct. Permuting columns preserved every decision.":"Secondary pair on the same scans. Other panels continue to show dots 2 and 4.";
+}
+function showChanges(){
+ const ref=$("ref").value, letter=$("iletter").value;
+ const pairs=study.paired[ref];
+ const sub=letter==="all"?Object.values(pairs):[pairs[letter]];
+ const [a,b,g,l]=[0,1,2,3].map(i=>sub.reduce((sum,row)=>sum+row[i],0));
+ $("iversus").textContent="Dots 2 and 4 · centered vs "+names[ref].toLowerCase()+" · "+num(sub.length*200)+" scans";
+ $("iedits").innerHTML=[["Corrected",g],["Introduced",l],["Centered right",a],["Baseline right",b]].map(([k,v])=>'<div><small>'+k+'</small><b>'+num(v)+'</b></div>').join("");
+ const p=study.pairs["24"],delta=p.AD.xor_correct-p[ref].xor_correct;
+ $("gap").textContent=Math.abs(delta)+" "+(delta<0?"fewer":"more")+" correct out of 3,200";
+ const ds=p.AD.groups.map((v,i)=>v-p[ref].groups[i]);
+ $("igroup").innerHTML=ds.map((d,i)=>'<div class="igroup"><span>'+study.plan.groups[i]+'</span><div><i style="left:'+(50+Math.min(0,d)*.6)+'%;width:'+(Math.abs(d)*.6)+'%;background:'+(d<0?"var(--coral)":"var(--mint)")+'"></i></div><b>'+signed(d)+'</b></div>').join("");
+ $("icount").textContent="Centered timing got "+num(p.AD.xor_correct)+" right. "+names[ref]+" got "+num(p[ref].xor_correct)+" right.";
+}
+function clockTable(){
+ const row=study.exploratory_shift[$("iclock").value];
+ $("istress").innerHTML=table(["Features","XOR flips","Correct"],["A","G","AT","AD"].map(k=>[names[k],num(row[k].xor_changes),num(row[k].xor_correct)]));
+}
+for(const l of study.plan.letters)$("iletter").add(new Option("Letter "+l,l));
+$("ifail").innerHTML=study.failure.scores.map((v,i)=>'<div><small>'+(i?"Carry":"XOR")+' score</small><b>'+v.toFixed(3)+'</b></div>').join("");
+$("ref").onchange=showChanges;$("iletter").onchange=showChanges;$("dotpair").onchange=showPairs;$("iclock").onchange=clockTable;
+showChanges();showPairs();clockTable();
+$("download").onclick=()=>{
+ const a=document.createElement("a");
+ const url=URL.createObjectURL(new Blob([JSON.stringify({...data,icub:study},null,2)],{type:"application/json"}));
+ a.href=url;a.download="brailleshift-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+})();
+</script>

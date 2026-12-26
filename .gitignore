@@ -10,3 +10,9 @@ __pycache__/
 *.npz
 *_spike_counts.csv
 encoded_tactile_stimulation_parameters.csv
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+*.bundle
+*.log

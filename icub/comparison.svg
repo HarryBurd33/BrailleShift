@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Arial, sans-serif" fill="#10363c" role="img" aria-labelledby="icub-title icub-description">
-<title id="icub-title">AD vs. global time: −12 correct XOR predictions</title>
+<title id="icub-title">Centered timing vs. global time  ·  −12 correct XOR answers</title>
 <desc id="icub-description">Held-out iCub letter groups, dots 2 and 4, 800 scans per group. AD minus G correct XOR counts: ABCF −48, KLMP +70, EHDG −21, ORNQ −13. AD led in 1 of 4 groups. AT tied G at 1,637 correct out of 3,200 scans.</desc>
 <rect width="1000" height="420" rx="15" fill="#f6f7f2"/>
-<text x="32" y="49" text-anchor="start" font-size="34" font-weight="700" fill="#10363c">AD vs. global time: −12 correct XOR predictions</text>
+<text x="32" y="49" text-anchor="start" font-size="30" font-weight="700" fill="#10363c">Centered timing vs. global time  ·  −12 correct XOR answers</text>
 <text x="32" y="82" text-anchor="start" font-size="20" font-weight="400" fill="#10363c">iCub tactile Braille  ·  Dots 2 and 4  ·  800 scans per group</text>
 <text x="32" y="130" text-anchor="start" font-size="18" font-weight="700" fill="#52676d">Held-out letters</text>
 <text x="568" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#52676d">Change in correct XOR predictions (AD − G)</text>

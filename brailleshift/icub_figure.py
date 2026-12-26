@@ -30,7 +30,7 @@ def comparison(results):
     )
     scans = len(groups[0]) * plan["per_letter"]
     dots = " and ".join(map(str, pair))
-    title = f"AD vs. global time: {_signed(net)} correct XOR predictions"
+    title = f"Centered timing vs. global time  ·  {_signed(net)} correct XOR answers"
     group_summary = ", ".join(
         f"{group} {_signed(delta)}" for group, delta in zip(groups, deltas, strict=True)
     )
@@ -54,7 +54,7 @@ def comparison(results):
             f'font-weight="{weight}" fill="{color}">{escape(value)}</text>'
         )
 
-    text(32, 49, title, 34, weight=700)
+    text(32, 49, title, 30, weight=700)
     text(
         32,
         82,
