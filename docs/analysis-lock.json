@@ -1,0 +1,21 @@
+{
+  "dataset": "10.5281/zenodo.7050094",
+  "sha256": "e1b3baf315dc25f74cce201da139ca18ddf42991a8f4feb4dc2944c1badf1d5d",
+  "letters": "ABCDEFGHKLMNOPQR",
+  "per_letter": 200,
+  "pair": [2,4],
+  "groups": ["ABCF","KLMP","EHDG","ORNQ"],
+  "sample_ms": 25,
+  "alpha": 0.1,
+  "threshold": 0.500000000001,
+  "permutation_seed_numpy_default_rng": 752,
+  "baseline_priority_for_exact_ties": ["A","G","AT"],
+  "candidate": "AD",
+  "control": "AD_perm",
+  "min_net_xor_correct": 160,
+  "min_group_wins": 3,
+  "max_net_joint_lost": 64,
+  "failure_selection": "First incorrect candidate XOR prediction in source order, else first joint error, else none.",
+  "other_pairs": "All five other pairs of variable dots are secondary. Do not replace primary.",
+  "scope": "Local analysis plan committed before model scoring, no external registration."
+}

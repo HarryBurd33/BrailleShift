@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="404" viewBox="0 0 1000 404" font-family="Arial, sans-serif" fill="#10363c" role="img" aria-labelledby="title desc">
+<title id="title">Sum bit accuracy on familiar and unseen Braille letters</title>
+<desc id="desc">The held-out letter test changes the ranking of the models.</desc>
+<rect width="1000" height="404" rx="15" fill="#f6f7f2"/>
+<text x="32" y="43" text-anchor="start" font-size="28" font-weight="700" fill="#10363c">How much depends on the test letters?</text>
+<text x="32" y="75" text-anchor="start" font-size="17" font-weight="400" fill="#52676d">Sum bit accuracy   /   16 letters   /   dots 2 and 4</text>
+<path d="M305.0 125v217" stroke="#d8e0db" stroke-width="1.5"/>
+<text x="305.0" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#52676d">0%</text>
+<path d="M416.25 125v217" stroke="#d8e0db" stroke-width="1.5"/>
+<text x="416.25" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#52676d">25%</text>
+<path d="M527.5 125v217" stroke="#95a8a6" stroke-width="1.5"/>
+<text x="527.5" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#52676d">50%</text>
+<path d="M638.75 125v217" stroke="#d8e0db" stroke-width="1.5"/>
+<text x="638.75" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#52676d">75%</text>
+<path d="M750.0 125v217" stroke="#d8e0db" stroke-width="1.5"/>
+<text x="750.0" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#52676d">100%</text>
+<text x="865" y="112" text-anchor="end" font-size="16" font-weight="700" fill="#3850ae">Familiar</text>
+<text x="966" y="112" text-anchor="end" font-size="16" font-weight="700" fill="#006b63">Unseen</text>
+<text x="32" y="151" text-anchor="start" font-size="18" font-weight="700" fill="#10363c">Three organoids</text>
+<path d="M603.6946306103964 145H502.96459973935225" stroke="#a9c6bc" stroke-width="5"/>
+<circle cx="603.6946306103964" cy="145" r="7" fill="#3850ae" stroke="white"/>
+<text x="865" y="151" text-anchor="end" font-size="19" font-weight="700" fill="#3850ae">67.1%</text>
+<circle cx="502.96459973935225" cy="145" r="7" fill="#006b63" stroke="white"/>
+<text x="966" y="151" text-anchor="end" font-size="19" font-weight="700" fill="#006b63">44.5%</text>
+<text x="32" y="195" text-anchor="start" font-size="18" font-weight="400" fill="#10363c">Encoded input</text>
+<path d="M639.1595330985655 189H541.2606683026472" stroke="#a9c6bc" stroke-width="5"/>
+<circle cx="639.1595330985655" cy="189" r="7" fill="#3850ae" stroke="white"/>
+<text x="865" y="195" text-anchor="end" font-size="19" font-weight="700" fill="#3850ae">75.1%</text>
+<circle cx="541.2606683026472" cy="189" r="7" fill="#006b63" stroke="white"/>
+<text x="966" y="195" text-anchor="end" font-size="19" font-weight="700" fill="#006b63">53.1%</text>
+<text x="32" y="239" text-anchor="start" font-size="18" font-weight="400" fill="#10363c">Input with centered delays</text>
+<path d="M651.7090784900918 233H593.5421221069951" stroke="#a9c6bc" stroke-width="5"/>
+<circle cx="651.7090784900918" cy="233" r="7" fill="#3850ae" stroke="white"/>
+<text x="865" y="239" text-anchor="end" font-size="19" font-weight="700" fill="#3850ae">77.9%</text>
+<circle cx="593.5421221069951" cy="233" r="7" fill="#006b63" stroke="white"/>
+<text x="966" y="239" text-anchor="end" font-size="19" font-weight="700" fill="#006b63">64.8%</text>
+<text x="32" y="283" text-anchor="start" font-size="18" font-weight="400" fill="#10363c">Mean delay alone</text>
+<path d="M609.5071428571429 277H610.9375" stroke="#a9c6bc" stroke-width="5"/>
+<circle cx="609.5071428571429" cy="277" r="7" fill="#3850ae" stroke="white"/>
+<text x="865" y="283" text-anchor="end" font-size="19" font-weight="700" fill="#3850ae">68.4%</text>
+<circle cx="610.9375" cy="277" r="7" fill="#006b63" stroke="white"/>
+<text x="966" y="283" text-anchor="end" font-size="19" font-weight="700" fill="#006b63">68.8%</text>
+<text x="32" y="327" text-anchor="start" font-size="18" font-weight="400" fill="#10363c">Centered input + products</text>
+<path d="M726.1838625776397 321H523.0625036971311" stroke="#a9c6bc" stroke-width="5"/>
+<circle cx="726.1838625776397" cy="321" r="7" fill="#3850ae" stroke="white"/>
+<text x="865" y="327" text-anchor="end" font-size="19" font-weight="700" fill="#3850ae">94.6%</text>
+<circle cx="523.0625036971311" cy="321" r="7" fill="#006b63" stroke="white"/>
+<text x="966" y="327" text-anchor="end" font-size="19" font-weight="700" fill="#006b63">49.0%</text>
+<text x="32" y="377" text-anchor="start" font-size="16" font-weight="400" fill="#52676d">Equal weight per letter. A constant answer scores 50%. Source data from the University of Bristol.</text>
+</svg>

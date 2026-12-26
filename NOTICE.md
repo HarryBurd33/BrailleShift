@@ -1,0 +1,15 @@
+# Data, attribution and release scope
+
+## Bristol
+
+Benjamin Ward-Cherrier, Tianyi Liu and Hemma Philamore (2026). *Encoding Tactile Stimuli for Braille Recognition with Organoids*. University of Bristol. [Dataset DOI](https://doi.org/10.5523/bris.19qmlywobvl3u22pzo67z3bc6l) · [Catalogue](https://data.bris.ac.uk/data/dataset/19qmlywobvl3u22pzo67z3bc6l) · [Article](https://doi.org/10.3389/frai.2026.1800219).
+
+Contains information licensed under the [Non-Commercial Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/). The source files are fetched separately. This educational research release keeps the source-derived information, including numerical results, traces, figures and the supplied report, under those non-commercial terms. Keep this notice and the attribution with any reuse. No endorsement is implied. Check the conditions before any commercial use.
+
+## Independent sensor
+
+Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (2022). *Tactile Braille Letters Dataset*. [Zenodo 7050094](https://doi.org/10.5281/zenodo.7050094) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The optional loader extracts the original numeric recordings and constructs arrays of labels and repetition indices. No iCub data or performance scores are included.
+
+## Software and provenance
+
+This is an AI-assisted research starter. The included benchmark, tests, independent numerical checks, figures and documentation were prepared with OpenAI Codex. The software and text have no separate open-source license in this starter. The publisher can add one for appropriate original material after review. No software license can relicense the third-party data. The repository does not contain a copy of the prior reanalysis code, a live-tissue interface or personal chat records.

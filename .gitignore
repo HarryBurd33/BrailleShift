@@ -1,0 +1,12 @@
+data/
+results/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.zip
+*.pkl
+*.npy
+*.npz
+*_spike_counts.csv
+encoded_tactile_stimulation_parameters.csv
