@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Arial, sans-serif" fill="#10363c" role="img" aria-labelledby="icub-title icub-description">
+<title id="icub-title">AD vs. global time: −12 correct XOR predictions</title>
+<desc id="icub-description">Held-out iCub letter groups, dots 2 and 4, 800 scans per group. AD minus G correct XOR counts: ABCF −48, KLMP +70, EHDG −21, ORNQ −13. AD led in 1 of 4 groups. AT tied G at 1,637 correct out of 3,200 scans.</desc>
+<rect width="1000" height="420" rx="15" fill="#f6f7f2"/>
+<text x="32" y="49" text-anchor="start" font-size="34" font-weight="700" fill="#10363c">AD vs. global time: −12 correct XOR predictions</text>
+<text x="32" y="82" text-anchor="start" font-size="20" font-weight="400" fill="#10363c">iCub tactile Braille  ·  Dots 2 and 4  ·  800 scans per group</text>
+<text x="32" y="130" text-anchor="start" font-size="18" font-weight="700" fill="#52676d">Held-out letters</text>
+<text x="568" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#52676d">Change in correct XOR predictions (AD − G)</text>
+<path d="M252 166V349" stroke="#d8e0db" stroke-width="1"/>
+<text x="252" y="154" text-anchor="middle" font-size="16" font-weight="400" fill="#52676d">−80</text>
+<path d="M331 166V349" stroke="#d8e0db" stroke-width="1"/>
+<path d="M410 166V349" stroke="#d8e0db" stroke-width="1"/>
+<text x="410" y="154" text-anchor="middle" font-size="16" font-weight="400" fill="#52676d">−40</text>
+<path d="M489 166V349" stroke="#d8e0db" stroke-width="1"/>
+<path d="M568 166V349" stroke="#78928d" stroke-width="2"/>
+<text x="568" y="154" text-anchor="middle" font-size="16" font-weight="400" fill="#52676d">0</text>
+<path d="M647 166V349" stroke="#d8e0db" stroke-width="1"/>
+<path d="M726 166V349" stroke="#d8e0db" stroke-width="1"/>
+<text x="726" y="154" text-anchor="middle" font-size="16" font-weight="400" fill="#52676d">+40</text>
+<path d="M805 166V349" stroke="#d8e0db" stroke-width="1"/>
+<path d="M884 166V349" stroke="#d8e0db" stroke-width="1"/>
+<text x="884" y="154" text-anchor="middle" font-size="16" font-weight="400" fill="#52676d">+80</text>
+<text x="32" y="197" text-anchor="start" font-size="22" font-weight="700" fill="#10363c">ABCF</text>
+<path d="M568 190H378.40" stroke="#855143" stroke-width="19"/>
+<text x="366.4" y="197" text-anchor="end" font-size="21" font-weight="700" fill="#855143">−48</text>
+<text x="32" y="241" text-anchor="start" font-size="22" font-weight="700" fill="#10363c">KLMP</text>
+<path d="M568 234H844.50" stroke="#006b63" stroke-width="19"/>
+<text x="856.5" y="241" text-anchor="start" font-size="21" font-weight="700" fill="#006b63">+70</text>
+<text x="32" y="285" text-anchor="start" font-size="22" font-weight="700" fill="#10363c">EHDG</text>
+<path d="M568 278H485.05" stroke="#855143" stroke-width="19"/>
+<text x="473.05" y="285" text-anchor="end" font-size="21" font-weight="700" fill="#855143">−21</text>
+<text x="32" y="329" text-anchor="start" font-size="22" font-weight="700" fill="#10363c">ORNQ</text>
+<path d="M568 322H516.65" stroke="#855143" stroke-width="19"/>
+<text x="504.65" y="329" text-anchor="end" font-size="21" font-weight="700" fill="#855143">−13</text>
+<path d="M32 365H968" stroke="#d8e0db"/>
+<text x="32" y="396" text-anchor="start" font-size="20" font-weight="400" fill="#10363c">AD led in 1 of 4 groups. AT tied G at 1,637 correct out of 3,200 scans.</text>
+</svg>
