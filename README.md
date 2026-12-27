@@ -2,7 +2,7 @@
 
 **Does a decoder learn a two-dot rule that works on unfamiliar Braille letters?** This repository tests that question on recorded organoid responses, their encoded inputs and a separate robotic fingertip dataset. It also checks how cheaply a reader can reproduce the model’s decisions, even when those decisions are wrong.
 
-[Experiment report](docs/icub.md) · [Every iCub prediction](icub/predictions.csv) · [Organoid pilot](docs/bristol.md) · [Read-cost proof](docs/bounds.md) · [Prior work](docs/related.md) · [Data terms](NOTICE.md)
+**[Open the interactive dashboard](https://harryburd33.github.io/BrailleShift/)** · [Experiment report](docs/icub.md) · [Every iCub prediction](icub/predictions.csv) · [Organoid pilot](docs/bristol.md) · [Read-cost proof](docs/bounds.md) · [Prior work](docs/related.md) · [Data terms](NOTICE.md)
 
 ## What happened on 3,200 tactile scans
 
@@ -39,7 +39,7 @@ On Windows use `py -3.12 -m venv .venv` and activate with `.venv\Scripts\Activat
 | Can I regenerate the dashboard? | Run `python -m brailleshift.dashboard` to rebuild it from the included results |
 | What are the mathematical limits? | [Timing margin](docs/protocol.md#6-the-exact-timing-limit-on-these-samples), [affine readout](docs/saturation.md), [progressive reads](docs/bounds.md) |
 
-Pushes and pull requests run the offline checks. A manual run of the Reproducibility workflow also downloads and verifies iCub. The combined report is self-contained in the `docs` folder.
+Pushes and pull requests run the offline checks. A manual run of the Reproducibility workflow also downloads and verifies iCub. GitHub Pages serves the self-contained report from `docs/index.html` on the main branch.
 
 ## Why these experiments go together
 

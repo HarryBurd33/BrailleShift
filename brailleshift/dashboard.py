@@ -4,6 +4,14 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from urllib.parse import quote
+
+ICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="7" fill="#10363c"/>
+<g stroke-width="6" stroke-linecap="round">
+<path stroke="#b8eed4" d="M11 8h.1M11 16h.1M11 24h.1"/>
+<path stroke="#f4885d" d="M21 8h.1M21 16h.1"/>
+</g></svg>'''
 
 
 def build(pilot, icub):
@@ -31,10 +39,21 @@ def build(pilot, icub):
     data["paired"] = paired
     template = Path(__file__).with_name("icub.html").read_text(encoding="utf-8")
     sheet, front, script = template.split("<!-- PART -->")
+    page = page.replace(
+        "</head>",
+        '<meta name="description" content="Explore 3,200 robotic fingertip scans, organoid readouts and the limits of early decisions on unfamiliar Braille letters.">\n'
+        f'<link rel="icon" href="data:image/svg+xml,{quote(ICON)}">\n</head>',
+        1,
+    )
     page = page.replace("</style>", sheet + "</style>", 1)
     page = page.replace(
         '<a href="#scores">Results</a>',
         '<a href="#icub">iCub</a><a href="#bristol">Organoids</a>',
+        1,
+    )
+    page = page.replace(
+        '<a href="#replay">Byte replay</a>',
+        '<a href="#replay">Byte replay</a><a href="https://github.com/HarryBurd33/BrailleShift">GitHub ↗</a>',
         1,
     )
     page = page.replace("<main>", "<main>" + front + '<div id="bristol"></div>', 1)
