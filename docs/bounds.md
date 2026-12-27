@@ -42,6 +42,10 @@ The independent verifier visits 790 × 216 + 343 = **170,983** held-out record s
 
 Adaptive beats the trained fixed order on 40 rows, ties on 730 and loses on 21. The aggregate difference is **18 bytes**, only 0.023 bytes per record. A realistic overhead could erase it. The 95th percentile adaptive read is 16 bytes. All 791 decisions matched full integer evaluation, with zero observed quantization changes, and 571 records had at least one wrong label. Here rows are the denominator, whereas scientific accuracy gives letters equal weight.
 
+## Measured CPU cost
+
+The [C11 reader](../native/README.md) compares identical packed inputs, shared lookup tables and three read policies. Every decision and byte count matched Python on all 791 records. In the [saved Apple M3 run](../native/example.json), the median within-round ratio of adaptive to trained-order time was 3.85. The extra decisions cost more CPU time than the 18 saved logical reads returned in this warm, in-memory benchmark. Real transport delays and energy remain unmeasured.
+
 ## Verify or extend
 
 Run `python verification/independent_replay.py --result results/results.json` after fetching and analyzing the data. This script fits the coefficients again by augmented least squares, computes both extremal vertices explicitly, constructs the schedule by a forward recurrence, and uses rational priorities. It imports no benchmark code. Synthetic tests independently enumerate all schedules through two bits.

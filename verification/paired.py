@@ -1,9 +1,12 @@
 """Describe paired XOR and joint correctness in saved iCub predictions."""
 
 import argparse
-import csv
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from brailleshift.records import read_predictions  # noqa: E402
 
 
 def correctness(row, arm):
@@ -89,26 +92,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path, help="Path to predictions.csv")
     args = parser.parse_args()
-    binary_columns = {
-        f"{arm}_{task}" for arm in ("AD", "G", "AT") for task in ("xor", "and")
-    }
-    binary_columns.update({"xor_target", "and_target"})
-    with args.path.open(newline="", encoding="utf-8") as source:
-        reader = csv.DictReader(source)
-        missing = (binary_columns | {"group", "letter"}) - set(reader.fieldnames or [])
-        if missing:
-            parser.error(f"missing columns: {', '.join(sorted(missing))}")
-        rows = []
-        for row in reader:
-            if any(row[column] not in {"0", "1"} for column in binary_columns):
-                parser.error(
-                    f"line {reader.line_num}: expected binary predictions and targets"
-                )
-            if not row["group"] or not row["letter"]:
-                parser.error(f"line {reader.line_num}: expected a group and letter")
-            rows.append(row)
-    if not rows:
-        parser.error("no prediction rows")
+    try:
+        rows = read_predictions(args.path)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     print(
         "Descriptive paired counts. Joint correctness requires correct XOR and AND on the same row."
     )

@@ -94,7 +94,11 @@ def slot_probe(labels, x):
         distances = ((z[te, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
         correct = distances.argmin(1) == index[te] % 9
         result.append(
-            {"band": ("A-I", "J-R", "S-Z")[band], "correct": int(correct.sum()), "n": int(te.sum())}
+            {
+                "band": ("A-I", "J-R", "S-Z")[band],
+                "correct": int(correct.sum()),
+                "n": int(te.sum()),
+            }
         )
     return result
 
@@ -108,7 +112,9 @@ def stress(labels, e, name):
     y = gates(bits(labels))[:, :1]
     flips = np.zeros(len(e), bool)
     for _, tr, te in splits(labels, PRIMARY):
-        score = fit(encode(e[tr], name), labels[tr], y[tr], quadratic=name == "products")
+        score = fit(
+            encode(e[tr], name), labels[tr], y[tr], quadratic=name == "products"
+        )
         anchors = np.quantile(encode(e[tr], "delay"), QUANTILES)
         local = e[te].copy()
         rel = local[:, :, 3] - local[:, :, 3].mean(1, keepdims=True)
@@ -129,10 +135,12 @@ def analyze(views, name, assumed):
     if not np.isclose(ref["actual"], held["xor"]):
         raise RuntimeError("Batched and direct fits disagree")
     pairs = {
-        "".join(map(str, p)): evaluate(labels, x, pair=p, quadratic=poly)[0]["xor"] for p in PAIRS
+        "".join(map(str, p)): evaluate(labels, x, pair=p, quadratic=poly)[0]["xor"]
+        for p in PAIRS
     }
     sensitivity = {
-        str(a): evaluate(labels, x, alpha=a, quadratic=poly)[0]["xor"] for a in (0.01, ALPHA, 1.0)
+        str(a): evaluate(labels, x, alpha=a, quadratic=poly)[0]["xor"]
+        for a in (0.01, ALPHA, 1.0)
     }
     count = equal_count_check(labels, x, quadratic=poly)
     check = evaluate(*features(assumed, name), quadratic=poly)[0]
@@ -163,6 +171,7 @@ def run(folder):
         ranges[letter] = [float(v.min()), float(v.mean()), float(v.max())]
     all_input_labels, all_complete = views["input"]
     return {
+        # Historical Bristol result format, independent of the package version.
         "version": "0.1.0",
         "audit": audit,
         "protocol": {

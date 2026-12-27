@@ -22,7 +22,12 @@ MANIFEST = {
     "three_organoids_4063/organoid_2_channels_48_55_spike_counts.csv": "281ba8a61973b657f80dc17ed33411a5807a610209d60b64aac500b43ee30d9e",
     "three_organoids_4063/organoid_3_channels_56_63_spike_counts.csv": "d98aeaef7fbec045caf262c8c44fe0033f7e72203c9fbcf2926e4dce2e65011c",
 }
-PARAMS = ("number_of_pulses", "phase_duration_us", "phase_amplitude_uA", "trigger_delay_us")
+PARAMS = (
+    "number_of_pulses",
+    "phase_duration_us",
+    "phase_amplitude_uA",
+    "trigger_delay_us",
+)
 CUBE = "ABCDEFGHKLMNOPQR"
 NOTICE = (
     "Contains information licensed under the Non-Commercial Government Licence v2.0. "
@@ -34,7 +39,9 @@ NOTICE = (
 
 def verify(payload, key):
     if sha256(payload).hexdigest() != MANIFEST[key]:
-        raise ValueError(f"SHA-256 mismatch for {key}. Check the source version before proceeding.")
+        raise ValueError(
+            f"SHA-256 mismatch for {key}. Check the source version before proceeding."
+        )
 
 
 def local_path(folder, key):
@@ -76,7 +83,9 @@ def counts(rows, first, n):
         key = row["braille_letter"], int(row["trigger"])
         if key in out:
             raise ValueError(f"Duplicate neural key {key}")
-        out[key] = tuple(int(row[f"channel_{i}_spike_count"]) for i in range(first, first + n))
+        out[key] = tuple(
+            int(row[f"channel_{i}_spike_count"]) for i in range(first, first + n)
+        )
     return out
 
 
@@ -96,7 +105,9 @@ def audit_merged(merged, parts):
             elif block != source[key]:
                 raise ValueError(f"Mismatched block {i + 1} at {key}")
         if missing:
-            exclusions.append(dict(letter=key[0], trigger=key[1], absent_blocks=missing))
+            exclusions.append(
+                dict(letter=key[0], trigger=key[1], absent_blocks=missing)
+            )
         else:
             retained[key] = row
     return retained, exclusions
@@ -116,18 +127,77 @@ def regions(rows):
         yield key, [sample[i] for i in range(8)]
 
 
+def audit_trigger_timing(delays_us):
+    """Compare stored fields with the 10 ms exclusion in Liu et al. §2.3.1.
+
+    This descriptive comparison does not assume that electrical delivery and
+    the stored delay field use the same clock. It uses every input trial.
+    """
+    delays = np.asarray(delays_us, dtype=float)
+    if delays.ndim != 2 or delays.shape[1] != 8 or not len(delays):
+        raise ValueError("Expected a nonempty trial-by-eight delay matrix")
+    if not np.isfinite(delays).all():
+        raise ValueError("Timing probe requires complete delay fields")
+    cutoff_us = 10_000
+    after = delays > cutoff_us
+    spans = np.ptp(delays, axis=1)
+    return dict(
+        cutoff_us=cutoff_us,
+        fields=int(delays.size),
+        trials=len(delays),
+        fields_after_cutoff=int(after.sum()),
+        trials_any_after_cutoff=int(after.any(axis=1).sum()),
+        trials_all_after_cutoff=int(after.all(axis=1).sum()),
+        span_min_us=float(spans.min()),
+        span_median_us=float(np.median(spans)),
+        span_max_us=float(spans.max()),
+    )
+
+
+def audit_input_coverage(rows, keys, valid):
+    """Count trials once per depth. Position metadata never enters a model."""
+    metadata = {}
+    for row in rows:
+        key = row["braille_letter"], int(row["trial_index"])
+        values = float(row["indentation_depth_mm"]), float(row["robot_x_mm"])
+        if not np.isfinite(values).all() or (
+            key in metadata and metadata[key] != values
+        ):
+            raise ValueError(f"Invalid or inconsistent input metadata for {key}")
+        metadata[key] = values
+    by_depth = {}
+    for key, complete in zip(keys, valid, strict=True):
+        depth, _ = metadata[key]
+        group = by_depth.setdefault(
+            depth,
+            dict(
+                depth_mm=depth, trials=0, incomplete=0, cube_trials=0, cube_incomplete=0
+            ),
+        )
+        group["trials"] += 1
+        group["incomplete"] += int(not complete)
+        if key[0] in CUBE:
+            group["cube_trials"] += 1
+            group["cube_incomplete"] += int(not complete)
+    return dict(
+        robot_x_mm_values=sorted({x for _, x in metadata.values()}),
+        by_depth=[by_depth[depth] for depth in sorted(by_depth)],
+    )
+
+
 def load(folder):
     merged, encoded, single, *blocks = list(MANIFEST)
     records = counts(table(folder, merged), 40, 24)
     parts = [counts(table(folder, k), 40 + 8 * i, 8) for i, k in enumerate(blocks)]
     kept, exclusions = audit_merged(records, parts)
     extra = counts(table(folder, single), 32, 8)
-    keys, samples = zip(*regions(table(folder, encoded)))
+    encoded_rows = list(table(folder, encoded))
+    keys, samples = zip(*regions(encoded_rows))
     E = np.asarray(samples, float)
     labels = np.array([k[0] for k in keys])
     valid = np.isfinite(E).all(axis=(1, 2))
-    if not np.isfinite(E[:, :, 3]).all():
-        raise ValueError("Timing probe requires complete delay fields")
+    trigger_timing = audit_trigger_timing(E[:, :, 3])
+    input_coverage = audit_input_coverage(encoded_rows, keys, valid)
 
     def matrix(index):
         return np.array([k[0] for k in sorted(index)]), np.array(
@@ -143,26 +213,38 @@ def load(folder):
         raw_input_samples=len(E),
         raw_merged_rows=len(records),
         excluded_responses=exclusions,
-        missing_fields={p: int(np.isnan(E[:, :, j]).sum()) for j, p in enumerate(PARAMS)},
+        missing_fields={
+            p: int(np.isnan(E[:, :, j]).sum()) for j, p in enumerate(PARAMS)
+        },
         incomplete_inputs=int((~valid).sum()),
         delay_range_us=[float(E[:, :, 3].min()), float(E[:, :, 3].max())],
         above_article_delay_range=int((E[:, :, 3] > 4000).sum()),
+        trigger_timing=trigger_timing,
+        input_coverage=input_coverage,
         complete_by_letter={
-            k: dict(sorted(Counter(letters.tolist()).items())) for k, (letters, _) in views.items()
+            k: dict(sorted(Counter(letters.tolist()).items()))
+            for k, (letters, _) in views.items()
         },
         complete_cube={
-            k: int(np.isin(letters, list(CUBE)).sum()) for k, (letters, _) in views.items()
+            k: int(np.isin(letters, list(CUBE)).sum())
+            for k, (letters, _) in views.items()
         },
     )
     # Mills (2026) proposed a possible key convention. Use its intersection
     # for a separate sensitivity run only. The result is still scored by letter.
     candidate_inputs = {
-        (letter, trial + 1): sample for (letter, trial), sample, ok in zip(keys, E, valid) if ok
+        (letter, trial + 1): sample
+        for (letter, trial), sample, ok in zip(keys, E, valid)
+        if ok
     }
     common = sorted(set(candidate_inputs) & set(kept) & set(extra))
     assumed = {
         name: matrix({k: series[k] for k in common})
-        for name, series in [("input", candidate_inputs), ("response", kept), ("single", extra)]
+        for name, series in [
+            ("input", candidate_inputs),
+            ("response", kept),
+            ("single", extra),
+        ]
     }
     audit["candidate_intersection"] = len(common)
     audit["candidate_cube"] = sum(k[0] in CUBE for k in common)

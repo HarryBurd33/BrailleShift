@@ -1,0 +1,361 @@
+/* A fixed test, then the sensitivity of its ranking to class balance. */
+#decoding{padding:clamp(26px,4vw,56px) 0 0}
+#decoding .hero{padding:0 0 34px;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+#decoding .hero>*{min-width:0}
+#decoding h1{font-size:clamp(2.6rem,4.25vw,3.95rem);margin-top:16px}
+#decoding .lead{max-width:49ch}
+#decoding .evidence{display:flex;flex-wrap:wrap;align-items:center;gap:11px 18px;font-size:14px;margin:22px 0 0}
+#decoding .evidence a{font-weight:600}
+#decoding .evidence a:first-child{background:var(--teal);color:white;padding:10px 16px;border-radius:6px;text-decoration:none}
+#decoding .evidence a:first-child:hover{background:#144448}
+#mix{padding:22px 27px}
+#mix h2{color:white;font-size:1.42rem;margin:0 0 5px;letter-spacing:-.02em}
+#mix .scale-label{font-size:.86rem;font-weight:500;color:#d4e4df}
+#mix .curve{display:block;width:100%;max-height:193px;margin:5px auto 0}
+#mix .tally{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 2px}
+#mix .tally div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mix .tally b{font-size:1.75rem;line-height:1;letter-spacing:-.04em}
+#mix .tally span{font-size:14px;font-weight:600}
+#mix .tally div:first-child{color:var(--mint)}
+#mix .tally div:last-child{color:#ffac86}
+#mix label{font-size:14px}
+#mix input{accent-color:var(--mint);margin:5px 0 10px;min-height:24px}
+#mix button{background:transparent;color:white;font-size:.83rem;padding:6px 9px;border-color:#8aaba6}
+#mix button:is(:hover,[aria-pressed=true]){background:var(--mint);color:var(--ink);border-color:var(--mint)}
+#mix .ctl{gap:8px}
+#mixAnswer{margin-top:12px;min-height:1.6em;color:#fff}
+#fraction{color:var(--mint);font-weight:700}
+.compare-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 0}
+.compare-strip button{text-align:left;background:transparent;border:1px solid #bccdc8;padding:12px 18px}
+.compare-strip button:hover{background:var(--frost)}
+.compare-strip strong{font-size:1.35rem;display:inline-block;min-width:24px}
+.compare-strip span{font-size:.95rem;color:var(--teal);font-weight:650}
+.compare-strip small{font-size:.76rem;display:inline-block;margin-left:8px;letter-spacing:0;text-transform:none}
+#mix .bar{margin-bottom:9px}
+#mix .bar select{font-size:13px}
+@media(max-width:1060px){.compare-strip small{display:block;margin-left:0}}
+@media(max-width:650px){.compare-strip{gap:6px}.compare-strip button{padding:9px}.compare-strip strong{display:block}.compare-strip span{font-size:14px}.compare-strip small{font-size:12px}}
+@media(max-width:370px){.compare-strip button{padding:6px}.compare-strip span{font-size:12px}}
+#inspect{border-top:1px solid #adc2bc;padding:32px 0 34px}
+#inspect .split{grid-template-columns:1.14fr 1fr;align-items:start}
+#inspect .bar h3{margin:0}
+#inspect select{font-size:14px}
+#letterRows{margin-top:16px}
+#letterRows button,.scan-head{display:grid;width:100%;grid-template-columns:42px 58px 58px 1fr 51px;align-items:center;gap:8px;text-align:right;padding:7px 9px}
+#letterRows button{font-size:.9rem;border:none;background:white;border-radius:0;border-top:1px solid #e1e9e6;line-height:1.4}
+#letterRows button:hover,#letterRows button[aria-pressed=true]{background:var(--frost)}
+#letterRows button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--teal);font-weight:700}
+#letterRows button:focus-visible{position:relative;z-index:1}
+.scan-head{color:var(--muted);font-size:13px}
+.scan-head span:first-child,#letterRows button b:first-child{text-align:left}
+.scan-head span:last-child{grid-column:4/6}
+.letter-track{height:14px;position:relative}
+.letter-track i{position:absolute;height:10px;top:2px;background:var(--teal)}
+.letter-track i.loss{background:#b84724}
+.letter-track:after{content:"";position:absolute;width:1px;height:14px;left:50%;top:0;background:#7b9494}
+#inspect .panel .tiny{margin-top:10px}
+#selection{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;margin:18px 0 14px}
+#selection .sample{display:flex;gap:14px;align-items:center;padding:12px 15px;background:var(--frost);border-radius:8px}
+#selection .sample strong{font-size:2rem}
+#selection p{font-size:.94rem}
+#recap{font-size:.95rem;line-height:1.5}
+#traceSample{margin:6px 0;min-height:26px}
+#inspect .trace-control{margin:15px 0 2px}
+#inspect .trace-control button{font-size:13px;padding:5px 10px}
+#inspect .trace-control output{font:600 14px var(--mono);color:var(--teal)}
+.active-compare{margin-top:12px}
+#inspect .result{background:#f1f6f4;margin-top:14px;font-size:14px}
+#inspect details{margin-top:23px}
+#inspect .control-tbl{max-width:960px;margin:14px auto 0}
+#inspect .control-tbl th,#inspect .control-tbl td{font-size:14px}
+#inspect .control-tbl tr[data-main]>*{color:#005e57;background:var(--frost);font-weight:650}
+#inspect .control-tbl label{margin-right:9px}
+#inspect details p{max-width:100ch}
+#controlsTable{margin-top:13px}
+#scanOver{color:var(--muted);font-size:14px}
+#mix :focus-visible{outline-color:#f7bb8c}
+button:disabled{color:var(--muted);background:#f2f4f3;cursor:default}
+#icub{border-top:1px solid #adc2bc}
+#icub .hero h2{margin:14px 0 17px}
+#icub .dark .igroup{color:white}
+#icub .igroup div{overflow:hidden}
+#icub .emph th{color:var(--teal);background:var(--frost)}
+#bristol{display:block}
+@media(max-width:1010px){.nav{gap:13px}header>div{padding:14px 0;gap:8px}#inspect .split{grid-template-columns:1fr 1fr}#letterRows button,.scan-head{grid-template-columns:38px 47px 44px 1fr 38px;gap:6px;padding-inline:6px}}
+@media(max-width:820px){#decoding .hero,#inspect .split{grid-template-columns:1fr;gap:21px}#decoding .hero{padding-bottom:24px}#decoding .hero h1{max-width:17ch}#decoding .lead{max-width:67ch}#mix .curve{max-height:212px}#letterRows button,.scan-head{grid-template-columns:48px 60px 52px 1fr 50px}#letterRows button{min-height:38px}#inspect .split{display:flex;flex-direction:column}#inspect .panel{width:100%}#inspect .panel:nth-child(2){order:-1}}
+@media(max-width:520px){#decoding .hero h1{font-size:clamp(2.2rem,9vw,2.65rem);margin:12px 0 15px}#decoding .eyebrow{font-size:.75rem;letter-spacing:.035em}#decoding .evidence{gap:10px 14px;margin-top:17px}#decoding .evidence a:first-child{padding:8px 11px}
+#mix{padding:17px}#mix .tally{gap:10px}#mix .tally div{gap:6px}#mix .tally b{font-size:1.47rem}#mix .tally span{font-size:13px}
+#mix .ctl{gap:7px}#mix .ctl button{font-size:.82rem;padding:6px 8px}#mix .curve{margin-top:10px}
+#inspect{padding-top:26px}#inspect .panel{padding:15px}#inspect .bar{gap:8px}#letterRows button,.scan-head{grid-template-columns:35px 38px 39px 1fr 38px;gap:6px;padding-inline:6px;font-size:13px}
+#selection{gap:10px}#selection .sample{gap:8px;padding:10px}#selection p{font-size:.88rem}#inspect .control-tbl th,#inspect .control-tbl td{font-size:13px}
+header .nav{gap:7px 13px}header nav a{display:inline-flex;align-items:center;min-height:30px}
+header .sbtn{font-size:13px;padding:5px 9px}
+}
+@media(max-width:360px){#mix .tally div{display:grid}#selection .sample strong{font-size:1.4rem}#selection .sample{padding:7px}#mix .ctl button{font-size:12px;padding:5px 6px}#mix .tally b{font-size:1.42rem}#mix{padding:15px}#inspect select{font-size:13px}}
+@media print{#decoding .hero,#inspect .split{display:block}#mix,#inspect .panel{margin:12px 0}#letterRows button{display:grid}#decoding .evidence{display:none}}
+<!-- PART -->
+<section id="decoding" aria-labelledby="question" tabindex="-1">
+<div class="hero">
+ <div>
+  <div class="eyebrow">Tactile decoding &nbsp; / &nbsp; 7,800 scans &nbsp; / &nbsp; A–Z</div>
+  <h1 id="question">Which decoder gets the two-dot rule right?</h1>
+  <p class="lead">We tested two decoders on robotic scans of Braille. The direct model predicts whether exactly one of dots 2 and 4 is raised. The dot model learns each dot separately, then software applies the rule.</p>
+  <p class="lead" style="margin-top:14px">On 3,000 test scans of ten unseen letters, the dot model got more answers right in <strong>both recording sets</strong>. Direct won both times when positive and negative cases counted equally.</p>
+  <p class="tiny">The dot model missed the balanced accuracy target twice. A simpler baseline using 12 sensor change totals led at both 40 Hz (71.58%) and 100 Hz (71.76%).</p>
+  <div class="evidence"><a href="#inspect">Inspect a prediction ↓</a><a href="https://github.com/HarryBurd33/BrailleShift/blob/main/docs/decoding.md">Read the study ↗</a></div>
+ </div>
+ <div class="dark" id="mix">
+  <div class="bar" style="gap:6px 12px"><h2>Change the case mix</h2>
+   <select id="sensor" aria-label="Recording set for the comparison"><option value="holdout">40 Hz · 2,000 tests</option><option value="replication">100 Hz · 1,000 tests</option></select>
+  </div>
+  <p class="scale-label" id="shareDescription">Reweight fixed predictions. The dashed line picks the more common answer.</p>
+  <div class="tally"><div><span>Direct</span><b id="directRate"></b></div><div><span>Dot model</span><b id="dotRate"></b></div></div>
+  <svg class="curve" viewBox="0 0 420 162" aria-hidden="true" id="mixPlot"></svg>
+  <div class="bar"><label for="share">Positive cases · exactly one dot</label><span id="fraction"></span></div>
+  <input type="range" id="share" min="0" max="100" step="1" value="50" aria-describedby="shareDescription">
+  <div class="ctl"><button id="observed" type="button">Observed · 30%</button><button id="balanced" type="button">Balanced · 50%</button></div>
+  <p class="tiny" id="mixAnswer" role="status" aria-atomic="true"></p>
+ </div>
+</div>
+<noscript>This interactive report requires JavaScript. The <a href="https://github.com/HarryBurd33/BrailleShift/blob/main/docs/decoding.md">static results and data tables</a> also work without it.</noscript>
+</section>
+<section id="inspect" aria-labelledby="inspectTitle">
+ <div class="kicker">Failure analysis &nbsp; / &nbsp; Robotic fingertips</div>
+ <h2 id="inspectTitle">The hardest letters changed.</h2>
+ <p class="intro" id="mixHelp">Only V, X and Y have exactly one of the two target dots on this test. At 40 Hz the dot model struggled with V. At 100 Hz it got V mostly right but missed nearly every X and Y. All 298 errors on dot 4 at 100 Hz occurred on W, X and Y. Those are the only test letters with both dots 4 and 6 raised. No training letter has dot 6. The association leaves the cause open.</p>
+ <div id="letterCompare" class="compare-strip" role="group" aria-label="Dot model XOR accuracy"></div>
+ <div class="split">
+  <div class="panel">
+   <div class="bar"><h3 id="nScans">Correct per 200 scans</h3>
+    <select id="cohort" aria-label="Letters in the comparison"><option value="holdout">40 Hz · Test</option><option value="replication">100 Hz · Test</option><option value="cube">40 Hz · Exploration</option></select>
+   </div>
+   <p class="tiny" id="sampleHelp"></p><p class="sr-only" id="letterKey">Letter, number correct for direct, number correct for the dot model, and net change. Activate to inspect its predictions.</p>
+   <div id="letterRows" role="group" aria-label="Select a letter to inspect predictions"></div>
+   <p class="tiny">Net change is dot model minus direct model. A full bar on either side represents every scan of a letter.</p>
+  </div>
+  <div class="panel" id="samplePanel">
+   <div class="bar"><h3>Trace a prediction</h3><select id="scanLetter" aria-label="Letter to inspect"></select></div>
+   <div id="selection"></div>
+   <p id="recap"></p>
+   <div class="bar trace-control">
+    <label for="traceSample">Repetition <output for="traceSample" id="repetition"></output></label>
+    <button id="disagree" type="button">Next disagreement →</button>
+   </div>
+   <input type="range" min="0" max="199" value="0" id="traceSample" step="1">
+   <div id="traceGates"></div>
+   <p class="result" id="traceMessage" role="status" aria-atomic="true"></p>
+   <p class="tiny">XOR asks whether exactly one dot is raised. AND asks whether both are raised. A 1 means yes. Two dot mistakes cancel in XOR. Repetitions start at zero.</p>
+   <p class="tiny"><a id="traceFile" href="https://github.com/HarryBurd33/BrailleShift/blob/main/decoding/predictions.csv">All 5,200 prediction rows ↗</a></p>
+  </div>
+ </div>
+ <details id="mixProof">
+  <summary>Why the scores reverse, and what went wrong on V</summary>
+  <div id="recallTable"></div>
+  <p>At 40 Hz, compared with the direct model, the dot model gains 304 correct negatives and loses 191 correct positives. Each class gets half the weight in balanced accuracy. A single positive therefore counts as much as 7/3 negatives. Holding these recalls fixed, the two weighted scores tie when the positive share is 912/2,249 (40.55%). At that mix, always answering no still beats both models. At lower shares the dot model trails that constant. At higher shares it trails direct. This calculation keeps the mix of letters within each class fixed. At 100 Hz the analogous tie is at 42.91%. The chart holds measured positive and negative recall fixed.</p>
+  <p>At the observed 30% mix, always predicting no gets 70%. Both raw decoders fell below that at 40 Hz. On V at 40 Hz only four of the 18 correct XOR predictions came from reading both dots correctly. The other 14 came from getting both dots wrong. In an exploratory check, dropping V from the saved predictions gave the dot model a 7.61-point lead in balanced accuracy. V was the only dot-2-only letter, so removing it also changes the task.</p>
+ </details>
+ <details id="allMethods">
+  <summary>Compare the baselines and check both decisions</summary>
+  <p>For the ten new letters, every model trained on the same 16 letters. The 100 Hz study repeated four of the 12 comparisons with new weights. For the earlier 40 Hz exploration, each model trained on 12 of those 16 and tested on the other four in turn. Repeated scans share letters and the same recording system.</p>
+  <div class="control-tbl"><label for="methodSplit">Evaluation</label><select id="methodSplit"><option value="holdout">40 Hz · Test</option><option value="replication">100 Hz · Test</option><option value="cube">40 Hz · Exploration</option></select><div id="controlsTable"></div></div>
+  <p>Raw uses all 612 sensor values at 40 Hz or 4,200 at 100 Hz. Sorted reorders each sensor’s samples independently. Amount sums absolute changes. Centered adds relative timing. The count and quadratic controls learn from gate labels alone. The dot model receives separate dot labels and applies known logic in software. Joint accuracy requires both XOR and AND to be correct.</p>
+  <p><strong>Both ten-letter tests failed.</strong> The raw dot model needed a balanced XOR lead of at least five points over both a constant and the raw direct decoder. It trailed the direct decoder. It passed the second criterion of at least 50% joint accuracy in both studies, with 1,030 of 2,000 at 40 Hz and 698 of 1,000 at 100 Hz. Secondary comparisons cannot change this decision.</p>
+  <p><a href="https://github.com/HarryBurd33/BrailleShift/blob/c03707079a152668065fc70eea66c2df40ce1dcd/docs/holdout-plan.md">40 Hz plan ↗</a> · <a href="https://github.com/HarryBurd33/BrailleShift/blob/83508df2d9447791795a44956818e0f8b6287615/docs/replication-plan.md">100 Hz plan ↗</a> · <a href="https://github.com/HarryBurd33/BrailleShift/blob/main/docs/decoding.md">Design, controls and limits ↗</a></p>
+ </details>
+ <p class="tiny space">Sources · Müller-Cleve and IIT, <a href="https://doi.org/10.5281/zenodo.7050094">40 Hz (2022)</a> and <a href="https://doi.org/10.5281/zenodo.13841759">100 Hz (2025)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. BrailleShift derived the features and predictions. Sensor hardware, recording length and sample counts also changed. These studies cannot isolate the effect of sampling rate.</p>
+</section>
+<!-- PART -->
+<script type="application/json" id="decode-data">__DECODING__</script>
+<script>
+(() => {
+  "use strict";
+  const {original,replication} = JSON.parse($("decode-data").textContent);
+  const study = key => key==="replication" ? replication : original;
+  const groupFor = key => study(key)[key==="cube" ? "cube" : "holdout"];
+  const selected = () => $("cohort").value;
+  const samples = () => selected()==="replication" ? 100 : 200;
+  const pct = x => (100 * x).toFixed(2) + "%";
+  const signed = x => x > 0 ? "+" + x : String(x).replace("-", "−");
+  const score = (m,p) => p * m.positive_recall + (1-p) * m.negative_recall;
+  const bestConstant = p => Math.max(p,1-p);
+  const positive = v => v ? "raised" : "flat";
+
+  function drawMix() {
+    const {raw_direct:direct, raw_dots:dots} = groupFor($("sensor").value).models;
+    const p = Number($("share").value) / 100;
+    const a = score(direct,p), b = score(dots,p), k = bestConstant(p);
+    $("share").setAttribute("aria-valuetext",`${Math.round(100*p)} percent positive cases`);
+    $("fraction").textContent = $("share").value + "%";
+    $("directRate").textContent = pct(a);
+    $("dotRate").textContent = pct(b);
+    $("observed").setAttribute("aria-pressed",String(p === 0.3));
+    $("balanced").setAttribute("aria-pressed",String(p === 0.5));
+    const winner = b > a ? "Dot model" : "Direct";
+    const diff = (100*Math.abs(b-a)).toFixed(2);
+    $("mixAnswer").textContent = `${winner} leads the other decoder by ${diff} points. Best constant (dashed) scores ${pct(k)}.`;
+    const X = f => 47 + 354 * f, Y = r => 133 - (r-.3)*172;
+    const guide = r => `<path d="M47 ${Y(r)}h354" stroke="#43636a"/>
+      <text x="37" y="${Y(r)+4}" text-anchor="end">${Math.round(r*100)}%</text>`;
+    const line = (model,color) => `<path d="M47 ${Y(model.negative_recall)} L401 ${Y(model.positive_recall)}" stroke="${color}" stroke-width="3.4"/>
+      <circle cx="${X(p)}" cy="${Y(score(model,p))}" r="5.3" stroke="#10363c" stroke-width="2" fill="${color}"/>`;
+    $("mixPlot").innerHTML = `<g font-size="15" font-family="inherit" fill="#d4e4df">
+      ${[1,.75,.5,.3].map(guide).join("")}
+      <text x="47" y="154">0%</text><text x="224" y="154" text-anchor="middle">50%</text><text x="401" y="154" text-anchor="end">100%</text>
+      <path d="M47 ${Y(1)}L224 ${Y(.5)}L401 ${Y(1)}" stroke="#bdd0ce" stroke-width="1.7" fill="none" stroke-dasharray="5 5"/>
+      <path d="M${X(p)} 12V133" stroke="#faffff" opacity=".8"/>
+      ${line(direct,"#b8eed4")}${line(dots,"#ffac86")}
+      <circle cx="${X(p)}" cy="${Y(k)}" r="3" fill="white"/>
+    </g>`;
+  }
+  $("share").oninput = drawMix;
+  for (const [id,value] of [["observed",30],["balanced",50]]) {
+    $(id).onclick = () => { $("share").value = value; drawMix(); };
+  }
+  const recallRows = [];
+  for(const [label,source] of [["40 Hz",original],["100 Hz",replication]]) {
+    for(const [key,name] of [["raw_direct","Direct"],["raw_dots","Dots"]]) {
+      const m = source.holdout.models[key];
+      recallRows.push([label+" · "+name, m.tp+" / "+m.positives, m.tn+" / "+m.negatives, pct(m.balanced_xor)]);
+    }
+  }
+  $("recallTable").innerHTML = table(["Model","One dot","Zero or two","Balanced"],recallRows,"Holdout results by true XOR class");
+  for(const l of "VXY"){
+    const a = original.holdout.letters[l].xor_correct.raw_dots / 2;
+    const b = replication.holdout.letters[l].xor_correct.raw_dots;
+    const button=document.createElement("button");
+    button.type="button";
+    button.innerHTML="<strong>"+l+"</strong> <span>"+a+"% → "+b+"%</span><small>40 → 100 Hz · dot model</small>";
+    button.addEventListener("click",()=>{
+      $("cohort").value=$("sensor").value;
+      prepareLetters(l);
+      $("scanLetter").focus({preventScroll:true});
+      $("samplePanel").scrollIntoView({block:"nearest"});
+    });
+    $("letterCompare").append(button);
+  }
+
+  const scope = () => groupFor(selected());
+  const letter = () => $("scanLetter").value;
+  function prepareLetters(preferred) {
+    const key = selected();
+    const n = samples();
+    if(key!=="cube") {
+      $("sensor").value=key;
+      drawMix();
+    }
+    $("methodSplit").value=key;
+    controls();
+    $("nScans").textContent="Correct per "+n+" scans";
+    $("sampleHelp").textContent = key==="cube" ?
+      "Four folds with 12 training and four test letters each. These results informed model choice." :
+      "Trained on 16 letters and tested on "+(10*n).toLocaleString("en-US")+" scans of the other ten. Choose a row to inspect it.";
+    $("traceSample").max=n-1;
+    const reportName=key==="replication"?"replication":"decoding";
+    $("traceFile").href="https://github.com/HarryBurd33/BrailleShift/blob/main/"+reportName+"/predictions.csv";
+    $("traceFile").textContent=(key==="replication"?"1,000 test":"5,200 total")+" prediction rows ↗";
+    $("scanLetter").replaceChildren();
+    $("letterRows").innerHTML = '<div class="scan-head" aria-hidden="true"><span>Letter</span><span>Direct</span><span>Dots</span><span>Net change</span></div>';
+    for(const [l,d] of entries(scope().letters)) {
+      $("scanLetter").add(new Option("Letter " + l,l));
+      const a = d.xor_correct.raw_direct, b = d.xor_correct.raw_dots, delta = b-a;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.letter = l;
+      button.setAttribute("aria-describedby","letterKey");
+      button.innerHTML = `<b>${l}</b><span>${a}</span><span>${b}</span>
+        <span class="letter-track" aria-hidden="true"><i class="${delta<0?"loss":""}" style="left:${50+Math.min(0,delta)*50/n}%;width:${Math.abs(delta)*50/n}%"></i></span>
+        <b>${signed(delta)}</b>`;
+      button.onclick = () => {
+        $("scanLetter").value = l;
+        selectLetter();
+        if(matchMedia("(max-width:820px)").matches) {
+          $("scanLetter").focus({preventScroll:true});
+          $("samplePanel").scrollIntoView({block:"start"});
+        }
+      };
+      $("letterRows").append(button);
+    }
+    $("scanLetter").value = preferred || (key==="cube"?"B":key==="replication"?"Y":"V");
+    selectLetter();
+  }
+
+  function braille(l) {
+    let circles = "";
+    for(let j=1; j<=6; j++) {
+      const on = D[l].includes(String(j)), target = j===2 || j===4;
+      const color = target ? "#ad4122" : "#10363c";
+      circles += `<circle cx="${j>3?31:10}" cy="${10+20*((j-1)%3)}" r="6.1" fill="${on?color:"none"}" stroke="${color}" stroke-width="${target?2:1}" />`;
+    }
+    return `<svg width="41" height="60" viewBox="0 0 41 60" role="img" aria-label="Raised dots ${D[l].split("").join(", ")}">${circles}</svg>`;
+  }
+
+  function selectLetter() {
+    const l = letter(), d = scope().letters[l];
+    const [a,b] = d.target;
+    for(const btn of $("letterRows").querySelectorAll("button")) {
+      btn.setAttribute("aria-pressed",String(btn.dataset.letter===l));
+    }
+    $("selection").innerHTML = `<div class="sample"><strong>${l}</strong>${braille(l)}</div>
+      <p>Dot 2 is <strong>${positive(a)}</strong>.<br>Dot 4 is <strong>${positive(b)}</strong>.<br><span class="tiny">${d.group.length===4?"Test group "+d.group:"Ten-letter test"}</span></p>`;
+    const err = d.dot_errors, pair = d.paired;
+    $("recap").textContent = `On ${l}, the dot model corrected ${pair.corrected} direct XOR error${pair.corrected===1?"":"s"} and introduced ${pair.introduced}. It recovered both dots on ${err.neither} scans and got both wrong on ${err.both}.`;
+    $("traceSample").value = 0;
+    $("disagree").disabled = pair.corrected+pair.introduced === 0;
+    $("disagree").textContent = $("disagree").disabled ? "No XOR disagreements" : "Next disagreement →";
+    trace();
+  }
+
+  function trace() {
+    const l = letter(), i = Number($("traceSample").value);
+    const [a,b,xor,and] = scope().letters[l].target;
+    const [dx,dc,u,v] = study(selected()).traces[l][i].split("").map(Number);
+    const correct = n => n===xor ? "Right" : "Wrong";
+    $("traceSample").setAttribute("aria-valuetext",`Repetition ${i} of letter ${l}, range 0 to ${samples()-1}`);
+    $("repetition").textContent = String(i);
+    $("traceGates").innerHTML = table(["Source","Dots 2, 4","XOR","AND"],
+      [["True",a+", "+b,xor,and],["Direct","—",dx,dc],["Dot model",u+", "+v,u^v,u&v]],
+      `${l} repetition ${i}, predicted bits. Direct estimates the outputs without estimating dots.`);
+    const bothMissed = a!==u && b!==v;
+    const detail = bothMissed ? " Both dot errors cancel in XOR." :
+      (dx && dc ? " The direct pair (1,1) is impossible." : "");
+    $("traceMessage").textContent = `${l} · ${i}   Direct XOR — ${correct(dx)}. Dot model XOR — ${correct(u^v)}.${detail}`;
+  }
+  $("disagree").onclick = () => {
+    const start = Number($("traceSample").value);
+    const traces = study(selected()).traces[letter()];
+    for(let j=1;j<=traces.length;j++) {
+      const i = (start+j)%traces.length;
+      const [a,,b,c] = traces[i].split("").map(Number);
+      if(a!==(b^c)) {
+        $("traceSample").value=i;
+        trace();
+        break;
+      }
+    }
+  };
+  $("cohort").onchange = () => prepareLetters();
+  $("sensor").onchange = () => {
+    $("cohort").value = $("sensor").value;
+    prepareLetters();
+  };
+  $("scanLetter").onchange = selectLetter;
+  $("traceSample").oninput = trace;
+
+  function controls() {
+    const name = $("methodSplit").value, models = groupFor(name).models;
+    const viewNames = {A:"Amount",AD:"Centered",sorted:"Sorted",raw:"Raw"};
+    const rows = entries(models).map(([key,m]) => {
+      const [view,method] = key.split("_");
+      return [viewNames[view]+" · "+method,pct(m.xor),pct(m.balanced_xor),pct(m.joint)];
+    });
+    rows.push([name==="cube"?"Constant (1,0)":"Constant (0,1)",name==="cube"?"50.00%":"70.00%","50.00%","50.00%"]);
+    $("controlsTable").innerHTML=table(["Model","XOR","Balanced XOR","Joint"],rows,"Gate results for "+$("methodSplit").selectedOptions[0].text);
+    const trs=$("controlsTable").querySelectorAll("tbody tr");
+    Object.keys(models).forEach((k,i) => {
+      if(k==="raw_direct" || k==="raw_dots") trs[i].dataset.main="true";
+    });
+  }
+  $("methodSplit").onchange=controls;
+  prepareLetters();
+})();
+</script>

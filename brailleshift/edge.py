@@ -52,7 +52,9 @@ def quantize(model):
 
 def dense(heads, values):
     """Exact integer reference. Zero is class 0."""
-    return tuple(int(h[0] + sum(w * int(v) for w, v in zip(h[1:], values)) > 0) for h in heads)
+    return tuple(
+        int(h[0] + sum(w * int(v) for w, v in zip(h[1:], values)) > 0) for h in heads
+    )
 
 
 def bounds(heads):
@@ -123,7 +125,8 @@ def infer(get_byte, heads, policy="adaptive", trace=False, schedule=None):
         remain[b] -= 1
         for i, h in enumerate(heads):
             scores[i] += (
-                sum(h[1 + b * 8 + j] for j in range(8) if packet_byte & (1 << j)) << remain[b]
+                sum(h[1 + b * 8 + j] for j in range(8) if packet_byte & (1 << j))
+                << remain[b]
             )
 
 
@@ -169,9 +172,16 @@ def replay(labels, x):
             fixed_pred, fixed, _ = infer(reader(packet), heads, policy="fixed")
             plan = plans.get(packet[0])
             fallback += int(plan is None)
-            static_pred, static, _ = infer(reader(packet), heads, policy="fixed", schedule=plan)
+            static_pred, static, _ = infer(
+                reader(packet), heads, policy="fixed", schedule=plan
+            )
             optimal = hindsight(row, heads)
-            if not optimal <= min(cost, fixed, static) <= max(cost, fixed, static) <= len(packet):
+            if (
+                not optimal
+                <= min(cost, fixed, static)
+                <= max(cost, fixed, static)
+                <= len(packet)
+            ):
                 raise RuntimeError("Byte accounting failed")
             disagreements += int(
                 pred != baseline or fixed_pred != baseline or static_pred != baseline
@@ -181,7 +191,9 @@ def replay(labels, x):
             errors += int(wrong)
             costs.append((len(packet), fixed, cost, optimal, static))
             kind = (
-                "fallback" if cost == len(packet) else ("early_wrong" if wrong else "early_right")
+                "fallback"
+                if cost == len(packet)
+                else ("early_wrong" if wrong else "early_right")
             )
             if kind not in demos or cost < demos[kind]["used"]:
                 demos[kind] = dict(

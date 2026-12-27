@@ -34,14 +34,20 @@ def load_icub(archive_path: Path) -> dict[str, np.ndarray]:
     with archive_path.open("rb") as source:
         archive_bytes = source.read(ARCHIVE_SIZE + 1)
     if sha256(archive_bytes).hexdigest() != ARCHIVE_SHA256:
-        raise ValueError("ZIP SHA-256 mismatch. Expected the archive from Zenodo record 7050094.")
+        raise ValueError(
+            "ZIP SHA-256 mismatch. Expected the archive from Zenodo record 7050094."
+        )
 
     with ZipFile(BytesIO(archive_bytes)) as archive:
         member_bytes = archive.read(MEMBER)
     if sha256(member_bytes).hexdigest() != MEMBER_SHA256:
         raise ValueError(f"SHA-256 mismatch for {MEMBER}.")
 
-    buffers = [value for opcode, value, _ in genops(member_bytes) if opcode.name == "BYTEARRAY8"]
+    buffers = [
+        value
+        for opcode, value, _ in genops(member_bytes)
+        if opcode.name == "BYTEARRAY8"
+    ]
     if [len(buffer) for buffer in buffers] != [43200] + [4896] * TRIAL_COUNT + [24]:
         raise ValueError("Unexpected iCub buffer layout.")
 
@@ -64,8 +70,12 @@ def load_icub(archive_path: Path) -> dict[str, np.ndarray]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path, help="Local ZIP from Zenodo record 7050094")
-    parser.add_argument("--out", type=Path, help="Write a new .npz with X, labels, and repetitions")
+    parser.add_argument(
+        "archive", type=Path, help="Local ZIP from Zenodo record 7050094"
+    )
+    parser.add_argument(
+        "--out", type=Path, help="Write a new .npz with X, labels, and repetitions"
+    )
     args = parser.parse_args()
     try:
         arrays = load_icub(args.archive)
@@ -81,7 +91,9 @@ def main() -> None:
 
     print(NOTICE)
     print(f"Verified ZIP and {MEMBER} SHA-256 hashes.")
-    print(f"X shape {arrays['X'].shape}. A–Z and Space, 200 trials per label. All samples finite.")
+    print(
+        f"X shape {arrays['X'].shape}. A–Z and Space, 200 trials per label. All samples finite."
+    )
     if args.out is not None:
         print(f"Wrote {args.out} with keys X, labels, and repetitions.")
 

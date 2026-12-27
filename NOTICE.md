@@ -8,7 +8,11 @@ Contains information licensed under the [Non-Commercial Government Licence v2.0]
 
 ## Independent sensor
 
-Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (2022). *Tactile Braille Letters Dataset*. [Zenodo 7050094](https://doi.org/10.5281/zenodo.7050094) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The optional loader extracts the original numeric recordings and constructs arrays of labels and repetition indices. The iCub results include derived features for one example, discrete decisions, figures and summary statistics. They use the CC BY 4.0 source with attribution. The original data files are excluded. No affiliation or endorsement is implied.
+Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (2022). *Tactile Braille Letters Dataset*. [Zenodo 7050094](https://doi.org/10.5281/zenodo.7050094) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sample loader extracts the original numeric recordings and constructs arrays of labels and repetition indices. The iCub results include derived features for one example, discrete decisions, figures and summary statistics. They use the CC BY 4.0 source with attribution. The original data files are excluded. No affiliation or endorsement is implied.
+
+The [26-letter decoding study](docs/decoding.md) uses the same 40 Hz source. Its extra decisions and summaries are derived from the tactile values. The CAD check compares the supplied digital designs with the Braille key.
+
+Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (2025). *Tactile Braille Letters Dataset V2*, version V2.1. [Zenodo 13841759](https://doi.org/10.5281/zenodo.13841759) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). BrailleShift derives supervised predictions and metrics from one supplied file for the [100 Hz replication](docs/replication.md). No original recordings are distributed. The comparative chart and interactive controls use both tactile sources. No endorsement is implied.
 
 ## Software and provenance
 

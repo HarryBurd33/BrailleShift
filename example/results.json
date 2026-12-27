@@ -34,6 +34,59 @@
       50700.0
     ],
     "above_article_delay_range": 9204,
+    "trigger_timing": {
+      "cutoff_us": 10000,
+      "fields": 10400,
+      "trials": 1300,
+      "fields_after_cutoff": 8005,
+      "trials_any_after_cutoff": 1004,
+      "trials_all_after_cutoff": 1000,
+      "span_min_us": 0.0,
+      "span_median_us": 400.0,
+      "span_max_us": 600.0
+    },
+    "input_coverage": {
+      "robot_x_mm_values": [
+        0.0
+      ],
+      "by_depth": [
+        {
+          "depth_mm": 0.0,
+          "trials": 260,
+          "incomplete": 0,
+          "cube_trials": 160,
+          "cube_incomplete": 0
+        },
+        {
+          "depth_mm": 0.1,
+          "trials": 260,
+          "incomplete": 3,
+          "cube_trials": 160,
+          "cube_incomplete": 3
+        },
+        {
+          "depth_mm": 0.2,
+          "trials": 260,
+          "incomplete": 1,
+          "cube_trials": 160,
+          "cube_incomplete": 0
+        },
+        {
+          "depth_mm": 0.3,
+          "trials": 260,
+          "incomplete": 2,
+          "cube_trials": 160,
+          "cube_incomplete": 0
+        },
+        {
+          "depth_mm": 0.4,
+          "trials": 260,
+          "incomplete": 8,
+          "cube_trials": 160,
+          "cube_incomplete": 6
+        }
+      ]
+    },
     "complete_by_letter": {
       "input": {
         "A": 50,

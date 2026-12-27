@@ -27,7 +27,9 @@ def best_order(rows, heads, k):
         for b in range(3):
             values = rows[:, 8 * b : 8 * b + 8]
             weights = np.asarray(head[1 + 8 * b : 9 + 8 * b], dtype=np.int64)
-            prefix = (values[None, :, :] >> planes[:, None, None]) << planes[:, None, None]
+            prefix = (values[None, :, :] >> planes[:, None, None]) << planes[
+                :, None, None
+            ]
             base = prefix @ weights
             low = base + residual[:, None] * weights.clip(max=0).sum()
             high = base + residual[:, None] * weights.clip(min=0).sum()

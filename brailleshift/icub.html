@@ -19,19 +19,19 @@
 #icub .emph td{font-weight:650;color:var(--teal);background:var(--frost)}
 #icub .cy{margin-top:18px;padding:20px 0 28px;border-bottom:1px solid #adc2bc}
 #icub .tactile{font-size:14px;max-width:94ch}
-@media(max-width:520px){#icub h1{font-size:2.3rem}#icub .dark h3{font-size:1.25rem} #icub .itrace div{padding:9px} #icub .itrace small{font-size:10px}}
+@media(max-width:520px){#icub h2{font-size:2.15rem}#icub .dark h3{font-size:1.25rem} #icub .itrace div{padding:9px} #icub .itrace small{font-size:12px}}
 <!-- PART -->
 <section id="icub">
 <div class="hero">
 <div><div class="eyebrow">iCub &nbsp; / &nbsp; 3,200 tactile scans &nbsp; / &nbsp; 16 letters</div>
-<h1>Does relative timing help a robot read Braille?</h1>
-<p class="lead">We tested whether exactly one of two dots was raised on unfamiliar letters. Centering the timestamps kept predictions stable when the clock shifted. On the original scans, accuracy fell from 51.16% to 50.78%.</p>
-<div class="badge">Primary hypothesis unsupported</div>
+<h2>Does relative timing help on unfamiliar letters?</h2>
+<p class="lead">The original 40 Hz study used only the 16 exploratory letters. Centering time kept the XOR predictions stable when we shifted the clock. On unshifted scans, centered timing got 50.78% right versus 51.16% for global time alone.</p>
+<div class="badge">Timing hypothesis unsupported</div>
 </div>
 <div class="dark">
 <div class="bar"><small>Correct XOR predictions</small><select id="ref" aria-label="Select a comparison model"><option value="G">vs global time</option><option value="AT">vs raw timing</option><option value="A">vs amount only</option></select></div>
 <h3 id="gap" aria-live="polite"></h3>
-<p class="tiny">Centered timing minus selected model · 800 tests per group</p>
+<p class="tiny">Centered minus baseline · 800 scans per group</p>
 <div id="igroup" style="margin-top:15px"></div>
 <p class="tiny" id="icount"></p>
 </div>
@@ -69,7 +69,7 @@ const num=x=>x.toLocaleString("en-US");
 function showPairs(){
  const pair=$("dotpair").value;
  const scores=study.pairs[pair];
- $("itest").innerHTML=table(["Features","XOR","Joint"],entries(names).map(([k,l])=>[l,percent(scores[k].xor),percent(scores[k].joint)]));
+ $("itest").innerHTML=table(["Features","XOR","Joint"],entries(names).map(([k,l])=>[l,percent(scores[k].xor),percent(scores[k].joint)]),"Accuracy by input for dots "+pair.split("").join(" and "));
  $("itest").querySelectorAll("tbody tr")[3].className="emph";
  $("inote").textContent=pair==="24"?"Primary comparison. The two leading baselines tied at 1,637 correct. Permuting columns preserved every decision.":"Secondary pair on the same scans. Other panels continue to show dots 2 and 4.";
 }
@@ -83,12 +83,12 @@ function showChanges(){
  const p=study.pairs["24"],delta=p.AD.xor_correct-p[ref].xor_correct;
  $("gap").textContent=Math.abs(delta)+" "+(delta<0?"fewer":"more")+" correct out of 3,200";
  const ds=p.AD.groups.map((v,i)=>v-p[ref].groups[i]);
- $("igroup").innerHTML=ds.map((d,i)=>'<div class="igroup"><span>'+study.plan.groups[i]+'</span><div><i style="left:'+(50+Math.min(0,d)*.6)+'%;width:'+(Math.abs(d)*.6)+'%;background:'+(d<0?"var(--coral)":"var(--mint)")+'"></i></div><b>'+signed(d)+'</b></div>').join("");
+ $("igroup").innerHTML=ds.map((d,i)=>'<div class="igroup"><span>'+study.plan.groups[i]+'</span><div aria-hidden="true"><i style="left:'+(50+Math.min(0,d)*.25)+'%;width:'+(Math.abs(d)*.25)+'%;background:'+(d<0?"var(--coral)":"var(--mint)")+'"></i></div><b>'+signed(d)+'</b></div>').join("");
  $("icount").textContent="Centered timing got "+num(p.AD.xor_correct)+" right. "+names[ref]+" got "+num(p[ref].xor_correct)+" right.";
 }
 function clockTable(){
  const row=study.exploratory_shift[$("iclock").value];
- $("istress").innerHTML=table(["Features","XOR flips","Correct"],["A","G","AT","AD"].map(k=>[names[k],num(row[k].xor_changes),num(row[k].xor_correct)]));
+ $("istress").innerHTML=table(["Features","XOR flips","Correct"],["A","G","AT","AD"].map(k=>[names[k],num(row[k].xor_changes),num(row[k].xor_correct)]),"Changes and correct XOR predictions after shifting the test clock");
 }
 for(const l of study.plan.letters)$("iletter").add(new Option("Letter "+l,l));
 $("ifail").innerHTML=study.failure.scores.map((v,i)=>'<div><small>'+(i?"Carry":"XOR")+' score</small><b>'+v.toFixed(3)+'</b></div>').join("");
@@ -96,7 +96,7 @@ $("ref").onchange=showChanges;$("iletter").onchange=showChanges;$("dotpair").onc
 showChanges();showPairs();clockTable();
 $("download").onclick=()=>{
  const a=document.createElement("a");
- const url=URL.createObjectURL(new Blob([JSON.stringify({...data,icub:study},null,2)],{type:"application/json"}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify({...data,icub:study,decoding:JSON.parse($("decode-data").textContent).original,replication:JSON.parse($("decode-data").textContent).replication},null,2)],{type:"application/json"}));
  a.href=url;a.download="brailleshift-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 };
 })();

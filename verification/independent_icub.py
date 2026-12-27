@@ -99,13 +99,18 @@ def replay(archive):
                 scores["AD"] > THRESHOLD, scores["AD_perm"] > THRESHOLD
             )
             for arm, score in scores.items():
-                correct = (score > THRESHOLD) == expected
+                predicted = score > THRESHOLD
+                correct = predicted == expected
+                joint = correct.all(axis=1)
                 recalls = [correct[expected[:, 1] == bit, 1].mean() for bit in (0, 1)]
                 rows[pair, arm, group] = {
                     "n": len(expected),
                     "xor_correct": int(correct[:, 0].sum()),
-                    "joint_correct": int(correct.all(axis=1).sum()),
+                    "joint_correct": int(joint.sum()),
+                    "xor": float(correct[:, 0].mean()),
+                    "joint": float(joint.mean()),
                     "and_bal": float(np.mean(recalls)),
+                    "invalid": int(predicted.all(axis=1).sum()),
                 }
     if len(rows) != 120:
         raise ValueError(f"Expected 120 independent rows, got {len(rows)}")
@@ -115,15 +120,32 @@ def replay(archive):
 def compare(rows, path):
     pending = rows.copy()
     with path.open(newline="", encoding="utf-8") as source:
-        for row in csv.DictReader(source):
+        reader = csv.DictReader(source, strict=True)
+        fields = [
+            "pair",
+            "arm",
+            "group",
+            "n",
+            "xor_correct",
+            "joint_correct",
+            "xor",
+            "joint",
+            "and_bal",
+            "invalid",
+        ]
+        if reader.fieldnames != fields:
+            raise ValueError(f"Unexpected fold header in {path}")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"{path}:{reader.line_num}: malformed fold")
             key = row["pair"], row["arm"], row["group"]
             if key not in pending:
                 raise ValueError(f"Unexpected or duplicate row {key}")
             for field, value in pending.pop(key).items():
-                if field == "and_bal":
-                    same = isclose(float(row[field]), value, rel_tol=0, abs_tol=1e-10)
+                if isinstance(value, float):
+                    same = isclose(float(row[field]), value, rel_tol=0, abs_tol=1e-12)
                 else:
-                    same = int(row[field]) == value
+                    same = row[field] == str(value)
                 if not same:
                     raise ValueError(f"{key} {field}: CSV {row[field]}, replay {value}")
     if pending:
@@ -138,7 +160,12 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--check", type=Path)
     args = parser.parse_args()
-    rows = replay(args.archive)
+    try:
+        rows = replay(args.archive)
+        if args.check:
+            compare(rows, args.check)
+    except (OSError, ValueError, csv.Error) as exc:
+        parser.exit(1, f"Independent replay failed: {exc}\n")
     print("pair arm n xor_correct joint_correct and_bal")
     for pair, arm in dict.fromkeys((p, a) for p, a, _ in rows):
         subset = [v for (p, a, _), v in rows.items() if (p, a) == (pair, arm)]
@@ -146,8 +173,6 @@ def main():
             sum(r[k] for r in subset) for k in ("n", "xor_correct", "joint_correct")
         ]
         print(pair, arm, *counts, f"{np.mean([r['and_bal'] for r in subset]):.9f}")
-    if args.check:
-        compare(rows, args.check)
 
 
 if __name__ == "__main__":

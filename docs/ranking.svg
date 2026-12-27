@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" font-family="Arial, sans-serif" role="img" aria-labelledby="rank-title" aria-describedby="rank-description" xml:lang="en">
+<title id="rank-title">The XOR ranking flips under balanced scoring</title>
+<desc id="rank-description">At 40 Hz (2,000 test scans), the dot model minus direct XOR was +5.65 percentage points for ordinary accuracy and −5.06 for balanced accuracy. At 100 Hz (1,000 test scans), the dot model minus direct XOR was +14.10 percentage points for ordinary accuracy and −7.74 for balanced accuracy.</desc>
+<rect x="0.5" y="0.5" width="819" height="319" rx="16" fill="#f6f7f2" stroke="#d8e0db"/>
+<text x="32" y="47" font-size="29" fill="#10363c" font-weight="700" text-anchor="start">The XOR ranking flips under balanced scoring</text>
+<text x="32" y="75" font-size="17" fill="#405b5f" font-weight="400" text-anchor="start">Dot model minus direct XOR, in percentage points</text>
+<path d="M295.00 121V263" stroke="#d8e0db"/>
+<text x="295.00" y="109" font-size="15" fill="#405b5f" font-weight="400" text-anchor="middle">−15</text>
+<path d="M370.00 121V263" stroke="#d8e0db"/>
+<text x="370.00" y="109" font-size="15" fill="#405b5f" font-weight="400" text-anchor="middle">−10</text>
+<path d="M445.00 121V263" stroke="#d8e0db"/>
+<text x="445.00" y="109" font-size="15" fill="#405b5f" font-weight="400" text-anchor="middle">−5</text>
+<text x="520.00" y="109" font-size="15" fill="#405b5f" font-weight="700" text-anchor="middle">0</text>
+<path d="M595.00 121V263" stroke="#d8e0db"/>
+<text x="595.00" y="109" font-size="15" fill="#405b5f" font-weight="400" text-anchor="middle">+5</text>
+<path d="M670.00 121V263" stroke="#d8e0db"/>
+<text x="670.00" y="109" font-size="15" fill="#405b5f" font-weight="400" text-anchor="middle">+10</text>
+<path d="M745.00 121V263" stroke="#d8e0db"/>
+<text x="745.00" y="109" font-size="15" fill="#405b5f" font-weight="400" text-anchor="middle">+15</text>
+<path d="M32 192H788" stroke="#d8e0db"/>
+<text x="32" y="149" font-size="20" fill="#10363c" font-weight="700" text-anchor="start">40 Hz</text>
+<text x="32" y="171" font-size="15" fill="#405b5f" font-weight="400" text-anchor="start">2,000 test scans</text>
+<text x="158" y="142" font-size="16" fill="#10363c" font-weight="700" text-anchor="start">Ordinary XOR</text>
+<path d="M520 137H604.75" stroke="#006b63" stroke-width="18"/>
+<text x="614.75" y="143" font-size="17" fill="#006b63" font-weight="700" text-anchor="start">+5.65</text>
+<text x="158" y="176" font-size="16" fill="#10363c" font-weight="700" text-anchor="start">Balanced XOR</text>
+<path d="M520 171H444.11" stroke="#91452f" stroke-width="18"/>
+<text x="434.11" y="177" font-size="17" fill="#91452f" font-weight="700" text-anchor="end">−5.06</text>
+<text x="32" y="225" font-size="20" fill="#10363c" font-weight="700" text-anchor="start">100 Hz</text>
+<text x="32" y="247" font-size="15" fill="#405b5f" font-weight="400" text-anchor="start">1,000 test scans</text>
+<text x="158" y="218" font-size="16" fill="#10363c" font-weight="700" text-anchor="start">Ordinary XOR</text>
+<path d="M520 213H731.50" stroke="#006b63" stroke-width="18"/>
+<text x="741.50" y="219" font-size="17" fill="#006b63" font-weight="700" text-anchor="start">+14.10</text>
+<text x="158" y="252" font-size="16" fill="#10363c" font-weight="700" text-anchor="start">Balanced XOR</text>
+<path d="M520 247H403.93" stroke="#91452f" stroke-width="18"/>
+<text x="393.93" y="253" font-size="17" fill="#91452f" font-weight="700" text-anchor="end">−7.74</text>
+<path d="M520 121V263" stroke="#607c77" stroke-width="2"/>
+<text x="506" y="292" font-size="16" fill="#91452f" font-weight="700" text-anchor="end">− Direct XOR leads</text>
+<text x="534" y="292" font-size="16" fill="#006b63" font-weight="700" text-anchor="start">+ Dot model leads</text>
+</svg>

@@ -29,7 +29,8 @@ class ModelTests(unittest.TestCase):
         first = ("1", "12", "14", "145", "15", "124", "1245", "125", "24", "245")
         second = tuple("".join(sorted(dots + "3")) for dots in first)
         self.assertEqual(
-            tuple(DOTS.values()), first + second + ("136", "1236", "2456", "1346", "13456", "1356")
+            tuple(DOTS.values()),
+            first + second + ("136", "1236", "2456", "1346", "13456", "1356"),
         )
         self.assertEqual(PAIRS, tuple(combinations((2, 3, 4, 5), 2)))
         order = [[0, 0], [1, 0], [0, 1], [1, 1]]
@@ -54,7 +55,9 @@ class ModelTests(unittest.TestCase):
                         self.assertEqual(test.sum(), 16)
                         if seed is None:
                             self.assertEqual(set(self.labels[test]), set(name))
-                            self.assertTrue(set(self.labels[train]).isdisjoint(self.labels[test]))
+                            self.assertTrue(
+                                set(self.labels[train]).isdisjoint(self.labels[test])
+                            )
                         else:
                             self.assertCountEqual(self.labels[test], CUBE)
 
@@ -75,8 +78,8 @@ class ModelTests(unittest.TestCase):
     def test_ideal_bits_xor_needs_interaction(self):
         linear, folds = evaluate(self.labels, self.x)
         quadratic, _ = evaluate(self.labels, self.x, quadratic=True)
-        self.assertLessEqual(linear["xor"], 0.75)
-        self.assertTrue(all(fold["xor"] <= 0.75 for fold in folds))
+        self.assertEqual(linear["xor"], 0.5)
+        self.assertTrue(all(fold["xor"] == 0.5 for fold in folds))
         self.assertEqual(quadratic["xor"], 1.0)
         self.assertEqual(linear["logic_joint"], 1.0)
 
@@ -84,15 +87,21 @@ class ModelTests(unittest.TestCase):
         count = self.x.sum(axis=1) + 1
         mix = np.array([[2, 4], [3, -1], [5, 0], [1, -3]])
         features = np.column_stack([self.x @ mix, count, count**3])
-        self.assertAlmostEqual(equal_count_check(self.labels, features)["contrast"], 0.0)
+        self.assertAlmostEqual(
+            equal_count_check(self.labels, features)["contrast"], 0.0
+        )
 
     def test_exact_reference_matches_direct_fits(self):
         x = np.random.default_rng(70).normal(size=(len(self.labels), 3))
-        balanced = list(product(*(list(combinations(group, 2)) for group in quartets())))
+        balanced = list(
+            product(*(list(combinations(group, 2)) for group in quartets()))
+        )
         folds = list(splits(self.labels, PRIMARY))
         accuracies = []
         for choice in balanced:
-            target = np.isin(self.labels, [letter for pair in choice for letter in pair])
+            target = np.isin(
+                self.labels, [letter for pair in choice for letter in pair]
+            )
             correct = np.empty(len(target), dtype=bool)
             for _, train, test in folds:
                 predictor = fit(x[train], self.labels[train], target[train, None])
@@ -102,14 +111,20 @@ class ModelTests(unittest.TestCase):
         observed = evaluate(self.labels, x)[0]["xor"]
         self.assertEqual(reference["total"], 1296)
         self.assertEqual(reference["actual"], observed)
-        self.assertEqual(reference["at_least"], np.count_nonzero(np.array(accuracies) >= observed))
+        self.assertEqual(
+            reference["at_least"], np.count_nonzero(np.array(accuracies) >= observed)
+        )
         np.testing.assert_allclose(
             [reference["q05"], reference["median"], reference["q95"]],
             np.quantile(accuracies, [0.05, 0.5, 0.95]),
         )
 
     def test_per_row_offset_invariance(self):
-        e = np.random.default_rng(81).integers(0, 100, size=(len(self.labels), 8, 4)).astype(float)
+        e = (
+            np.random.default_rng(81)
+            .integers(0, 100, size=(len(self.labels), 8, 4))
+            .astype(float)
+        )
         offset = np.arange(len(e))[:, None]
         shifted = e.copy()
         shifted[:, :, 3] += offset
@@ -117,7 +132,9 @@ class ModelTests(unittest.TestCase):
             with self.subTest(name=name):
                 np.testing.assert_allclose(encode(shifted, name), encode(e, name))
                 self.assertEqual(stress(self.labels, shifted, name), 0.0)
-        np.testing.assert_allclose(encode(shifted, "delay") - encode(e, "delay"), offset)
+        np.testing.assert_allclose(
+            encode(shifted, "delay") - encode(e, "delay"), offset
+        )
 
 
 class AuditTests(unittest.TestCase):
@@ -138,10 +155,14 @@ class AuditTests(unittest.TestCase):
         ]
         kept, exclusions = audit_merged(merged, parts)
         self.assertEqual(kept, {measured: merged[measured]})
-        self.assertEqual(exclusions, [{"letter": "A", "trigger": 2, "absent_blocks": [2]}])
+        self.assertEqual(
+            exclusions, [{"letter": "A", "trigger": 2, "absent_blocks": [2]}]
+        )
         with self.assertRaisesRegex(ValueError, "coverage"):
             audit_merged({measured: merged[measured]}, parts)
-        with self.assertRaisesRegex(ValueError, "Nonzero block without matching source"):
+        with self.assertRaisesRegex(
+            ValueError, "Nonzero block without matching source"
+        ):
             audit_merged({**merged, absent: active * 3}, parts)
         with self.assertRaisesRegex(ValueError, "Mismatched block"):
             audit_merged({**merged, measured: active * 3}, parts)
@@ -149,7 +170,11 @@ class AuditTests(unittest.TestCase):
     def test_input_regions_reject_duplicate_and_absence_and_parse_blank(self):
         rows = [
             dict.fromkeys(PARAMS, "0")
-            | {"braille_letter": "A", "trial_index": "0", "stimulation_region_index": str(i)}
+            | {
+                "braille_letter": "A",
+                "trial_index": "0",
+                "stimulation_region_index": str(i),
+            }
             for i in range(8)
         ]
         rows[1][PARAMS[0]] = ""

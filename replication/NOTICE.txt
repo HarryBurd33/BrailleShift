@@ -1,0 +1,2 @@
+Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (IIT). Tactile Braille Letters Dataset V2.1. CC BY 4.0. https://doi.org/10.5281/zenodo.13841759
+Derived dot and gate predictions and summaries by BrailleShift.

@@ -43,6 +43,29 @@ class DashboardChecks(unittest.TestCase):
         self.assertEqual(sum(row[2] for row in paired["G"].values()), 769)
         self.assertEqual(sum(row[3] for row in paired["G"].values()), 781)
 
+    def test_dashboard_embeds_every_scan_on_both_devices(self):
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count("<h1"), 1)
+        embedded = page.split('id="decode-data">')[1].split("</script>", 1)[0]
+        studies = json.loads(embedded)
+        for key, name in [("original", "decoding"), ("replication", "replication")]:
+            d = studies[key]
+            columns, traces = d.pop("trace_columns"), d.pop("traces")
+            directory = ROOT / name
+            expected = json.loads(
+                (directory / "results.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(expected, d)
+            self.assertEqual(sum(map(len, traces.values())), expected["n"])
+            with (directory / "predictions.csv").open(
+                encoding="utf-8", newline=""
+            ) as stream:
+                for row in csv.DictReader(stream):
+                    self.assertEqual(
+                        traces[row["letter"]][int(row["repetition"])],
+                        "".join(row[k] for k in columns),
+                    )
+
     def test_figure_and_reported_counts(self):
         svg = comparison(self.data)
         ElementTree.fromstring(svg)

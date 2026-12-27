@@ -1,0 +1,457 @@
+{
+  "source": "Simon F. M\u00fcller-Cleve and Istituto Italiano di Tecnologia (IIT). Tactile Braille Letters Dataset V2.1. CC BY 4.0. https://doi.org/10.5281/zenodo.13841759",
+  "archive_sha256": "7d87b845eec7fb141453a7500afc686866818f28ce856ee1fde4cd5521661d20",
+  "plan_sha256": "78497676c293575b10340d247a5676eb2b8c64a4bd8560a64318da55565f8a01",
+  "n": 1000,
+  "audit": {
+    "duplicate_rows": 0,
+    "shared_traces": 0
+  },
+  "holdout": {
+    "models": {
+      "A_direct": {
+        "n": 1000,
+        "positives": 300,
+        "negatives": 700,
+        "tp": 152,
+        "tn": 650,
+        "xor_correct": 802,
+        "xor": 0.802,
+        "joint_correct": 603,
+        "joint": 0.603,
+        "invalid": 5,
+        "positive_recall": 0.5066666666666667,
+        "negative_recall": 0.9285714285714286,
+        "balanced_xor": 0.7176190476190476
+      },
+      "A_dots": {
+        "n": 1000,
+        "positives": 300,
+        "negatives": 700,
+        "tp": 81,
+        "tn": 500,
+        "xor_correct": 581,
+        "xor": 0.581,
+        "joint_correct": 557,
+        "joint": 0.557,
+        "invalid": 0,
+        "positive_recall": 0.27,
+        "negative_recall": 0.7142857142857143,
+        "balanced_xor": 0.49214285714285716
+      },
+      "raw_direct": {
+        "n": 1000,
+        "positives": 300,
+        "negatives": 700,
+        "tp": 285,
+        "tn": 292,
+        "xor_correct": 577,
+        "xor": 0.577,
+        "joint_correct": 567,
+        "joint": 0.567,
+        "invalid": 120,
+        "positive_recall": 0.95,
+        "negative_recall": 0.41714285714285715,
+        "balanced_xor": 0.6835714285714285
+      },
+      "raw_dots": {
+        "n": 1000,
+        "positives": 300,
+        "negatives": 700,
+        "tp": 98,
+        "tn": 620,
+        "xor_correct": 718,
+        "xor": 0.718,
+        "joint_correct": 698,
+        "joint": 0.698,
+        "invalid": 0,
+        "positive_recall": 0.32666666666666666,
+        "negative_recall": 0.8857142857142857,
+        "balanced_xor": 0.6061904761904762
+      }
+    },
+    "letters": {
+      "I": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "xor_correct": {
+          "A_direct": 100,
+          "A_dots": 99,
+          "raw_direct": 99,
+          "raw_dots": 100
+        },
+        "joint_correct": {
+          "A_direct": 100,
+          "A_dots": 99,
+          "raw_direct": 99,
+          "raw_dots": 100
+        },
+        "paired": {
+          "both_right": 99,
+          "corrected": 1,
+          "introduced": 0,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 100,
+          "only2": 0,
+          "only4": 0,
+          "both": 0
+        }
+      },
+      "J": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "xor_correct": {
+          "A_direct": 94,
+          "A_dots": 68,
+          "raw_direct": 100,
+          "raw_dots": 100
+        },
+        "joint_correct": {
+          "A_direct": 49,
+          "A_dots": 68,
+          "raw_direct": 100,
+          "raw_dots": 100
+        },
+        "paired": {
+          "both_right": 100,
+          "corrected": 0,
+          "introduced": 0,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 100,
+          "only2": 0,
+          "only4": 0,
+          "both": 0
+        }
+      },
+      "S": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "xor_correct": {
+          "A_direct": 100,
+          "A_dots": 99,
+          "raw_direct": 74,
+          "raw_dots": 100
+        },
+        "joint_correct": {
+          "A_direct": 100,
+          "A_dots": 99,
+          "raw_direct": 74,
+          "raw_dots": 100
+        },
+        "paired": {
+          "both_right": 74,
+          "corrected": 26,
+          "introduced": 0,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 100,
+          "only2": 0,
+          "only4": 0,
+          "both": 0
+        }
+      },
+      "T": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "xor_correct": {
+          "A_direct": 97,
+          "A_dots": 100,
+          "raw_direct": 2,
+          "raw_dots": 100
+        },
+        "joint_correct": {
+          "A_direct": 96,
+          "A_dots": 100,
+          "raw_direct": 2,
+          "raw_dots": 100
+        },
+        "paired": {
+          "both_right": 2,
+          "corrected": 98,
+          "introduced": 0,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 100,
+          "only2": 0,
+          "only4": 0,
+          "both": 0
+        }
+      },
+      "U": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "xor_correct": {
+          "A_direct": 100,
+          "A_dots": 96,
+          "raw_direct": 0,
+          "raw_dots": 100
+        },
+        "joint_correct": {
+          "A_direct": 93,
+          "A_dots": 96,
+          "raw_direct": 0,
+          "raw_dots": 100
+        },
+        "paired": {
+          "both_right": 0,
+          "corrected": 100,
+          "introduced": 0,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 100,
+          "only2": 0,
+          "only4": 0,
+          "both": 0
+        }
+      },
+      "V": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "xor_correct": {
+          "A_direct": 100,
+          "A_dots": 18,
+          "raw_direct": 100,
+          "raw_dots": 96
+        },
+        "joint_correct": {
+          "A_direct": 99,
+          "A_dots": 18,
+          "raw_direct": 100,
+          "raw_dots": 96
+        },
+        "paired": {
+          "both_right": 96,
+          "corrected": 0,
+          "introduced": 4,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 96,
+          "only2": 4,
+          "only4": 0,
+          "both": 0
+        }
+      },
+      "W": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "xor_correct": {
+          "A_direct": 59,
+          "A_dots": 26,
+          "raw_direct": 10,
+          "raw_dots": 20
+        },
+        "joint_correct": {
+          "A_direct": 0,
+          "A_dots": 12,
+          "raw_direct": 0,
+          "raw_dots": 0
+        },
+        "paired": {
+          "both_right": 0,
+          "corrected": 20,
+          "introduced": 10,
+          "both_wrong": 70
+        },
+        "dot_errors": {
+          "neither": 0,
+          "only2": 0,
+          "only4": 80,
+          "both": 20
+        }
+      },
+      "X": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xor_correct": {
+          "A_direct": 4,
+          "A_dots": 7,
+          "raw_direct": 100,
+          "raw_dots": 2
+        },
+        "joint_correct": {
+          "A_direct": 4,
+          "A_dots": 7,
+          "raw_direct": 100,
+          "raw_dots": 2
+        },
+        "paired": {
+          "both_right": 2,
+          "corrected": 0,
+          "introduced": 98,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 2,
+          "only2": 0,
+          "only4": 98,
+          "both": 0
+        }
+      },
+      "Y": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "xor_correct": {
+          "A_direct": 48,
+          "A_dots": 56,
+          "raw_direct": 85,
+          "raw_dots": 0
+        },
+        "joint_correct": {
+          "A_direct": 48,
+          "A_dots": 56,
+          "raw_direct": 85,
+          "raw_dots": 0
+        },
+        "paired": {
+          "both_right": 0,
+          "corrected": 0,
+          "introduced": 85,
+          "both_wrong": 15
+        },
+        "dot_errors": {
+          "neither": 0,
+          "only2": 0,
+          "only4": 100,
+          "both": 0
+        }
+      },
+      "Z": {
+        "group": "IJSTUVWXYZ",
+        "target": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "xor_correct": {
+          "A_direct": 100,
+          "A_dots": 12,
+          "raw_direct": 7,
+          "raw_dots": 100
+        },
+        "joint_correct": {
+          "A_direct": 14,
+          "A_dots": 2,
+          "raw_direct": 7,
+          "raw_dots": 100
+        },
+        "paired": {
+          "both_right": 7,
+          "corrected": 93,
+          "introduced": 0,
+          "both_wrong": 0
+        },
+        "dot_errors": {
+          "neither": 100,
+          "only2": 0,
+          "only4": 0,
+          "both": 0
+        }
+      }
+    },
+    "paired": {
+      "both_right": 380,
+      "corrected": 338,
+      "introduced": 197,
+      "both_wrong": 85
+    },
+    "dot_errors": {
+      "A": {
+        "neither": 548,
+        "only2": 77,
+        "only4": 342,
+        "both": 33
+      },
+      "raw": {
+        "neither": 698,
+        "only2": 4,
+        "only4": 278,
+        "both": 20
+      }
+    }
+  },
+  "exploratory": {
+    "positive_share_at_tie": [
+      984,
+      2293
+    ],
+    "balanced_gap_without": {
+      "I": -0.03916666666666663,
+      "J": -0.038333333333333275,
+      "S": -0.06,
+      "T": -0.11999999999999997,
+      "U": -0.12166666666666662,
+      "V": -0.22321428571428573,
+      "W": -0.046666666666666634,
+      "X": 0.011785714285714288,
+      "Y": -0.020714285714285713,
+      "Z": -0.11583333333333332
+    }
+  },
+  "verdict": {
+    "denominator": 4200,
+    "candidate": 2546,
+    "direct": 2871,
+    "constant": 2100,
+    "gain": -325,
+    "required_gain": 210,
+    "joint_correct": 698,
+    "required_joint": 500,
+    "passed": false,
+    "ordinary_gain": 141,
+    "reversal": true
+  }
+}

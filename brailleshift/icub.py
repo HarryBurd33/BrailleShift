@@ -272,7 +272,10 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--out", type=Path, default=Path("results/icub"))
     args = parser.parse_args()
-    results = run(args.archive, args.out)
+    try:
+        results = run(args.archive, args.out)
+    except (OSError, ValueError, ArithmeticError) as exc:
+        parser.exit(1, f"iCub scoring failed: {exc}\n")
     print(NOTICE)
     for name, row in results["pairs"]["24"].items():
         print(

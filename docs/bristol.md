@@ -17,12 +17,18 @@ Train on three rows, freeze all preprocessing and both affine readouts, and pred
 
 ## What the pilot found
 
-- **Generalization.** With 24 recorded channels, the sum decoder scored 67.1% on new samples of familiar letters and 44.5% on entirely unseen letters. The latter is below the 50% constant baseline. Joint accuracy averaged 27.8% when each letter received equal weight. These results provide no evidence for a reliable half-adder in this configuration.
-- **A possible shortcut.** The mean of eight delay fields recovered the alphabet index modulo nine on 1,300 of 1,300 inputs across held-out alphabet bands. It also scored 68.75% on unseen-letter XOR. This is a different target from letter identification. A fixed layout could contribute. The files cannot identify what caused the timing pattern.
+- **Generalization.** With 24 recorded channels, the sum decoder scored 67.1% on new samples of familiar letters and 44.5% on entirely unseen letters. The latter is below the 50% constant baseline. Joint accuracy averaged 27.8% when each letter received equal weight. A model fitted to a separate eight-channel recording scored 62.7% on unseen-letter XOR. Differences in recording and channel count prevent attributing this gap to pooling alone.
+- **A possible shortcut.** The mean of eight delay fields recovered the alphabet index modulo nine on 1,300 of 1,300 inputs across held-out alphabet bands. On the 791 complete inputs from the 16 selected letters, a decoder using that mean alone scored 68.75% on unseen-letter XOR. A fixed layout could contribute. The files cannot identify what caused the timing pattern.
 - **A useful failure.** Subtracting each sample’s mean delay improved the 32-feature input score on this pair from 53.1% to 64.8%. Across all six pairs it averaged 58.2% versus 58.8% for raw input. The equal-dot-count contrast was negative. Treating timing as relative is a hypothesis for a fresh sensor test.
 - **Systems.** A progressive reader reproduced both full integer decisions on every one of 791 records, stopping early on 515. It read 11,588 logical bytes versus 12,659 packed bytes. A fixed order optimized on training data used 11,606. Only 18 bytes separated it from adaptive routing. The [proof and cost model](bounds.md) explain why that distinction matters.
 
-This is an exploratory reanalysis of existing event counts and inputs. No claims about learning in tissue, biochemical mechanisms, live arithmetic, biological rewiring, or real hardware energy follow. The [iCub follow-up](icub.md) transfers the timing hypothesis to a robotic fingertip.
+## What the recordings can tell us
+
+[Liu et al., §§2.3.1–2.3.3](https://doi.org/10.3389/frai.2026.1800219) counted threshold events from 10 to 510 ms after the trigger. The [timing audit](protocol.md#5-timing-diagnosis) found that all eight stored delays exceeded 10 ms in 1,000 of 1,300 inputs. If the delay fields use the recording clock, excluding the first 10 ms alone would leave later stimulation onsets in the window. The files cannot establish clock alignment or whether artifacts contributed to the counts.
+
+The [coverage audit](protocol.md#1-what-counts-as-an-example) also found uneven exclusions. Six of the nine incomplete inputs in the 16-letter subset came from the deepest indentation. Equal weighting of letters leaves that imbalance in place.
+
+This exploratory analysis measures what a software decoder can recover from the released tables. It cannot demonstrate learning in tissue, live arithmetic or hardware energy savings. The [iCub follow-up](icub.md) tests the timing hypothesis on a robotic fingertip.
 
 ## Two limits you can check
 

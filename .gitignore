@@ -16,3 +16,6 @@ encoded_tactile_stimulation_parameters.csv
 .env.*
 *.bundle
 *.log
+
+# Browser regression suite
+node_modules/

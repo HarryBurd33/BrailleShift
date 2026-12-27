@@ -1,4 +1,4 @@
-"""Audit the pinned iCub sample archive using only static pickle opcodes."""
+"""Audit static pickle opcodes and 3D letter designs in the pinned iCub ZIP."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -7,22 +7,59 @@ from io import BytesIO
 from pathlib import Path
 from pickletools import genops
 from string import ascii_uppercase
+import sys
 from zipfile import ZipFile
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from brailleshift.model import DOTS  # noqa: E402
+
 
 ARCHIVE_HASH = "e1b3baf315dc25f74cce201da139ca18ddf42991a8f4feb4dc2944c1badf1d5d"
+ARCHIVE_SIZE = 25_934_088
 MEMBER_HASH = "b77055ea3784b58b2c23336d6ddc0702cbf5c8d8f2b1b995948f67da7eb7ab46"
 GROUPS = ("ABCF", "KLMP", "EHDG", "ORNQ")
 
 
+def check_design(letter, stl):
+    """Check the named CAD design. This cannot identify the plate used in a scan."""
+    # Binary STL has an 80-byte header, a uint32 count and 50 bytes per triangle.
+    count = int.from_bytes(stl[80:84], "little")
+    if not count or len(stl) != 84 + 50 * count:
+        raise ValueError(f"{letter}: invalid binary STL length")
+    triangle = [("normal", "<f4", 3), ("vertices", "<f4", (3, 3)), ("attr", "<u2")]
+    points = np.frombuffer(stl, dtype=triangle, offset=84)["vertices"].reshape(-1, 3)
+    # These designs have a flat face at y=5 and apexes at y=6.5. Allow 0.001
+    # model units for float32 rounding, below the next mesh ring's 0.0118 gap.
+    tol = 0.001
+    top = points[:, 1].max()
+    if not np.isfinite(points).all() or min(abs(top - 5), abs(top - 6.5)) > tol:
+        raise ValueError(f"{letter}: unexpected CAD height or nonfinite vertex")
+    peaks = points[points[:, 1] >= 6.5 - tol][:, [0, 2]]
+    # A, B and C locate dot 1 and the increasing row and column directions.
+    grid = np.array([(x, z) for z in (2, -2) for x in (-4, 0, 4)])
+    matches = (np.abs(peaks[:, None] - grid) <= tol).all(axis=2)
+    if not matches.any(axis=1).all():
+        raise ValueError(f"{letter}: CAD apex outside the six-dot grid")
+    actual = "".join(map(str, 1 + np.flatnonzero(matches.any(axis=0))))
+    expected = "" if letter == "Space" else DOTS[letter]
+    if actual != expected:
+        raise ValueError(f"{letter}: CAD dots {actual!r} differ from key {expected!r}")
+
+
 def audit(path: Path) -> None:
-    data = path.read_bytes()
-    assert sha256(data).hexdigest() == ARCHIVE_HASH, "Unexpected iCub ZIP"
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable all verification checks.")
+    with path.open("rb") as source:
+        data = source.read(ARCHIVE_SIZE + 1)
+    if len(data) != ARCHIVE_SIZE or sha256(data).hexdigest() != ARCHIVE_HASH:
+        raise ValueError("Unexpected iCub ZIP size or SHA-256.")
     with ZipFile(BytesIO(data)) as archive:
         sample = archive.read("data_braille_letters_digits.pkl")
         readme = archive.read("README.md").decode()
+        for letter in (*ascii_uppercase, "Space"):
+            check_design(letter, archive.read(f"cad_files/braille_letter_{letter}.stl"))
     assert sha256(sample).hexdigest() == MEMBER_HASH, "Unexpected sample member"
     for description in (
         "sampling frequency (in Hz) = 40",
@@ -99,6 +136,12 @@ def audit(path: Path) -> None:
     assert Counter(selected) == {letter: 200 for letter in group_of}
     scans = all_scans[np.isin(labels, list(group_of))]
     assert scans.shape == (3_200, 51, 12)
+    raw_constant = int((np.ptp(scans, axis=0) == 0).sum())
+    sorted_constant = int((np.ptp(np.sort(scans, axis=1), axis=0) == 0).sum())
+    assert (raw_constant, sorted_constant) == (0, 131)
+    print(
+        f"Constant training columns out of 612: raw {raw_constant}, sorted {sorted_constant}."
+    )
     # Normalize signed zero so equality means identical sample values.
     scans = np.where(scans == 0, 0.0, scans)
     identical = defaultdict(list)
@@ -118,23 +161,25 @@ def audit(path: Path) -> None:
         1621,
     )
     assert flat_by_taxel == [260, 0, 0, 2, 0, 0, 0, 2, 108, 1110, 0, 1091]
-    print("Archive: 5,400 finite scans, A–Z and Space, repetitions 0–199 per label")
-    print("Layout: little-endian float64, C-order 51 time samples × 12 taxels, 40 Hz")
+    print("Archive: 5,400 finite scans, A-Z and Space, repetitions 0-199 per label")
+    print("CAD: all 26 STL dot patterns match the Braille key. Space is blank.")
+    print("Layout: little-endian float64, C-order 51 time samples x 12 taxels, 40 Hz")
     print(f"Selected: {len(scans):,} scans, {len(identical):,} unique")
     print(
         f"Duplicate scans beyond the first: {duplicate_scans}; cross-fold duplicate sets: {cross_fold_sets}"
     )
-    print(f"Flat scans: {flat_scans}; scans with ≥1 flat taxel: {scans_with_flat:,}")
+    print(f"Flat scans: {flat_scans}; scans with >=1 flat taxel: {scans_with_flat:,}")
     print(
-        f"Flat taxel traces: {flat.sum():,}/{flat.size:,}; by taxel (0–11): {flat_by_taxel}"
+        f"Flat taxel traces: {flat.sum():,}/{flat.size:,}; by taxel (0-11): {flat_by_taxel}"
     )
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run without -O to enable all verification checks.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "archive", type=Path, help="Local ZIP from Zenodo record 7050094"
     )
-    audit(parser.parse_args().archive)
+    try:
+        audit(parser.parse_args().archive)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"Archive audit failed: {exc}\n")

@@ -33,7 +33,9 @@ class FeatureTests(unittest.TestCase):
         amplitudes, times, global_time, relative = features(scans)
         for offset in (-100, 100):
             with self.subTest(offset=offset):
-                shifted_a, shifted_t, shifted_g, shifted_d = features(scans, offset_ms=offset)
+                shifted_a, shifted_t, shifted_g, shifted_d = features(
+                    scans, offset_ms=offset
+                )
                 np.testing.assert_array_equal(shifted_a, amplitudes)
                 np.testing.assert_allclose(shifted_g[1:], global_time[1:] + offset)
                 np.testing.assert_allclose(shifted_t[1:], times[1:] + offset)
@@ -89,7 +91,9 @@ class FeatureTests(unittest.TestCase):
                     predict = fit(x[train], labels[train], targets[train])
                     scores.append(predict(x[test]))
                 np.testing.assert_allclose(scores[0], scores[1], rtol=0, atol=1e-12)
-                np.testing.assert_array_equal(decisions(scores[0]), decisions(scores[1]))
+                np.testing.assert_array_equal(
+                    decisions(scores[0]), decisions(scores[1])
+                )
 
 
 def counts(groups, joint):

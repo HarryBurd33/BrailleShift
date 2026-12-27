@@ -31,11 +31,11 @@ truth = {
     for letter, targets in zip(group, ((0, 0), (1, 0), (1, 0), (0, 1)))
 }
 y = np.array([truth[letter] for letter in labels], dtype=bool)
-with (release / "icub/predictions.csv").open(newline="") as file:
+with (release / "icub/predictions.csv").open(encoding="utf-8", newline="") as file:
     rows = list(csv.DictReader(file))
 expected_rows = {(row["letter"], int(row["repetition"])): row for row in rows}
 assert len(rows) == len(expected_rows) == len(labels)
-with (release / "icub/results.json").open() as file:
+with (release / "icub/results.json").open(encoding="utf-8") as file:
     summary = json.load(file)
 assert groups == summary["plan"]["groups"]
 predictions = {

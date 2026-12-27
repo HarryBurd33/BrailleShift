@@ -19,7 +19,9 @@ def separator(low, high):
     slope = 1 / (low + 2)
     half_gap = (1 / (high + 1) - slope) / 2
     if half_gap <= 0:
-        raise ValueError("No fixed affine separator handles this interval, even without noise")
+        raise ValueError(
+            "No fixed affine separator handles this interval, even without noise"
+        )
     return slope, half_gap
 
 
@@ -40,4 +42,6 @@ if __name__ == "__main__":
     for m in range(3):
         for alpha in (lo, hi):
             y = m / (alpha + m)
-            print(f"m={m} alpha={alpha} nominal={nominal(m, alpha)} robust={predict(m, y, lo, hi)}")
+            print(
+                f"m={m} alpha={alpha} nominal={nominal(m, alpha)} robust={predict(m, y, lo, hi)}"
+            )

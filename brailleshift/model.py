@@ -25,7 +25,9 @@ METRICS = ("xor", "and_bal", "joint", "invalid", "dot_a", "dot_b", "logic_joint"
 
 
 def bits(labels, pair=PRIMARY):
-    return np.array([[int(str(d) in DOTS[letter]) for d in pair] for letter in labels], dtype=int)
+    return np.array(
+        [[int(str(d) in DOTS[letter]) for d in pair] for letter in labels], dtype=int
+    )
 
 
 def gates(b):
@@ -38,7 +40,10 @@ def quartets(pair=PRIMARY):
     background = bits(CUBE, other) @ [1, 2]
     target = bits(CUBE, pair) @ [1, 2]
     return [
-        "".join(CUBE[i] for i in sorted(np.flatnonzero(background == j), key=lambda i: target[i]))
+        "".join(
+            CUBE[i]
+            for i in sorted(np.flatnonzero(background == j), key=lambda i: target[i])
+        )
         for j in range(4)
     ]
 
@@ -55,7 +60,10 @@ def splits(labels, pair, seed=None):
         for letter in CUBE:
             idx = np.flatnonzero(labels == letter)
             fold[idx] = rng.permutation(len(idx)) % 4
-    if min(np.count_nonzero(labels == letter) for letter in CUBE) < 4 or (fold < 0).any():
+    if (
+        min(np.count_nonzero(labels == letter) for letter in CUBE) < 4
+        or (fold < 0).any()
+    ):
         raise ValueError("Expected the complete four-factor cube with repeated samples")
     for j, letters in enumerate(groups):
         yield (letters if seed is None else str(j)), fold != j, fold == j
@@ -141,7 +149,9 @@ def evaluate(labels, x, pair=PRIMARY, seed=None, alpha=ALPHA, quadratic=False):
             )
     result = summarize(labels, b, out)
     result["per_letter"] = {
-        letter: float((decisions(out[labels == letter, 0]) == y[labels == letter, 0]).mean())
+        letter: float(
+            (decisions(out[labels == letter, 0]) == y[labels == letter, 0]).mean()
+        )
         for letter in CUBE
     }
     return result, detail
@@ -175,7 +185,8 @@ def balanced_reference(labels, x, quadratic=False):
     combinations_per_group = [list(combinations(g, 2)) for g in quartets()]
     assignments = (set().union(*choice) for choice in product(*combinations_per_group))
     tasks = np.array(
-        [[letter in positive for letter in CUBE] for positive in assignments], dtype=float
+        [[letter in positive for letter in CUBE] for positive in assignments],
+        dtype=float,
     )
     correct = decisions(out @ tasks.T) == (basis @ tasks.T)
     acc = np.mean([correct[labels == letter].mean(0) for letter in CUBE], axis=0)

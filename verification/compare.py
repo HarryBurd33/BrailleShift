@@ -26,6 +26,12 @@ def compare(a, b, key="root"):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("Usage: python verification/compare.py REFERENCE.json NEW.json")
-    compare(*(json.loads(Path(name).read_text(encoding="utf-8")) for name in sys.argv[1:]))
-    print("PASS: identical structure, exact discrete results, matching floating values.")
+        raise SystemExit(
+            "Usage: python verification/compare.py REFERENCE.json NEW.json"
+        )
+    compare(
+        *(json.loads(Path(name).read_text(encoding="utf-8")) for name in sys.argv[1:])
+    )
+    print(
+        "PASS: identical structure, exact discrete results, matching floating values."
+    )

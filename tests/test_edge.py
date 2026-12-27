@@ -41,7 +41,9 @@ class EdgeTests(unittest.TestCase):
             certified_costs = (
                 len(packet) - sum(remaining)
                 for remaining in itertools.product(range(k + 1), repeat=3)
-                if all(lo > 0 or hi <= 0 for lo, hi in prefix_ranges(row, heads, remaining))
+                if all(
+                    lo > 0 or hi <= 0 for lo, hi in prefix_ranges(row, heads, remaining)
+                )
             )
             self.assertEqual(optimal, min(certified_costs))
 
@@ -73,7 +75,9 @@ class EdgeTests(unittest.TestCase):
                             self.assertEqual(block, (i - 1) % 3)
                         remaining[block] -= 1
                     self.assertEqual(step["bytes"], i + 1)
-                    self.assertEqual(step["ranges"], prefix_ranges(row, heads, remaining))
+                    self.assertEqual(
+                        step["ranges"], prefix_ranges(row, heads, remaining)
+                    )
                     for score, (lo, hi) in zip(scores, step["ranges"]):
                         self.assertLessEqual(lo, score)
                         self.assertLessEqual(score, hi)
@@ -108,7 +112,9 @@ class EdgeTests(unittest.TestCase):
         self.assertEqual(edge.pack(row), bytes([16]) + bytes([255]) * 48)
         paths = self.check_inference(row, (head(-65535, {0: 1}), head(65535, {0: -1})))
         self.assertEqual(paths["adaptive"], list(range(17)))
-        fixed_planes = [1 + 16 * block + plane for plane in range(16) for block in range(3)]
+        fixed_planes = [
+            1 + 16 * block + plane for plane in range(16) for block in range(3)
+        ]
         self.assertEqual(paths["fixed"], [0, *fixed_planes[:-2]])
 
         weights = dict.fromkeys(range(24), -1)

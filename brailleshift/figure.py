@@ -37,7 +37,9 @@ def comparison(models):
         text(32, y + 6, m["label"], 18, weight=700 if j == 0 else 400)
         out.append(f'<path d="M{x} {y}H{z}" stroke="#a9c6bc" stroke-width="5"/>')
         for cx, color, val, tx in ((x, "#3850ae", a, 865), (z, "#006b63", b, 966)):
-            out.append(f'<circle cx="{cx}" cy="{y}" r="7" fill="{color}" stroke="white"/>')
+            out.append(
+                f'<circle cx="{cx}" cy="{y}" r="7" fill="{color}" stroke="white"/>'
+            )
             text(tx, y + 6, f"{val:.1%}", 19, color, 700, "end")
     text(
         32,

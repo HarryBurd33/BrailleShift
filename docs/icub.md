@@ -4,11 +4,13 @@
 
 The [original plan](transfer.md) and [execution settings](analysis-lock.json) are preserved exactly as they stood before scoring. Their prospective language is historical. Local Git commit `b0179c1`, tagged `icub-protocol-v1`, records the decision. This is a local analysis record without an external preregistration or timestamping service.
 
+A [later test](decoding.md) asked a different question. Can predicting the dots separately help even when direct linear XOR fails? The original comparison, including its negative result, is preserved here.
+
 ## Question and evidence
 
 The [Bristol analysis](bristol.md) suggested removing an absolute timing cue. Here the data come from a separate [robotic fingertip study](https://doi.org/10.3389/fnins.2022.951164). The only shared idea is that relative timing might improve generalization. No organoid measurements enter the iCub models. Nothing is trained jointly across datasets.
 
-The [source archive](https://zenodo.org/records/7050094) contains 5,400 scans covering A–Z and Space. Dots 2–5 span a complete four-bit cube for A–H and K–R. We kept all 200 repetitions of each of those 16 letters. Every one of the 3,200 scans receives one held-out prediction per feature set and pair. A separate static inspection verified the order of the labels and repetitions, the shape and the sensor buffers without executing the serialized object. No two selected scans were exactly equal. This cannot rule out correlated trials.
+The [source archive](https://zenodo.org/records/7050094) contains 5,400 scans covering A–Z and Space. Dots 2–5 span a complete four-bit cube for A–H and K–R. We kept all 200 repetitions of each of those 16 letters. Every one of the 3,200 scans receives one held-out prediction per feature set and pair. A separate static inspection verified the order of the labels and repetitions, the shape and the sensor buffers without executing the serialized object. The released 3D design files matched the dot key for all 26 letters and a blank Space. This validates the digital designs only. No two selected scans were exactly equal. This cannot rule out correlated trials.
 
 For each group below, the other three supply 2,400 training scans. The decoder receives only features derived from touch samples. The target dot combinations within each row are 00, 10, 01 and 11 in that order.
 
@@ -84,6 +86,6 @@ For dots 4 and 5, AD beat the strongest baseline by 18 decisions, or 0.5625 perc
 
 ## Reproduction and scope
 
-Follow the [quick start](../README.md#try-it-locally). The [independent fit](../verification/independent_icub.py) builds targets from Unicode Braille, calculates features by stepping through samples and fits augmented least squares. The [shift verifier](../verification/check_shift.py) compares all 16,000 pairs of primary predictions and all 30 shift measurements. Both use the same pinned loader as the main run. A separate [archive audit](../verification/audit_icub.py) checks that loader’s assumptions.
+Follow the [quick start](../README.md#reproduce-the-results). The [independent fit](../verification/independent_icub.py) builds targets from Unicode Braille, calculates features by stepping through samples and fits augmented least squares. The [shift verifier](../verification/check_shift.py) compares all 16,000 pairs of primary predictions and all 30 shift measurements. Both use the same pinned loader as the main run. A separate [archive audit](../verification/audit_icub.py) checks that loader’s assumptions.
 
 [Fold results](../icub/scores.csv) · [Letter results](../icub/letters.csv) · [Every primary prediction](../icub/predictions.csv) · [Attribution](../NOTICE.md)
