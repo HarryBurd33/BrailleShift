@@ -1,0 +1,131 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu_model": "Apple M3",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-fno-lto",
+    "-Wall",
+    "-Wextra",
+    "-pedantic",
+    "-fPIC",
+    "-dynamiclib"
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "model_bytes": 7120,
+  "records": 791,
+  "rounds": 15,
+  "passes_per_round": 256,
+  "warmup_passes": 32,
+  "logical_bytes_per_pass": {
+    "full": 12659,
+    "trained": 11606,
+    "adaptive": 11588
+  },
+  "batch_checksums": {
+    "full": "0xfa4ceb67c48e6b00",
+    "trained": "0x35e83e660375f700",
+    "adaptive": "0xa33ce21a8c39af00"
+  },
+  "round_ns": [
+    {
+      "full": 4858708,
+      "trained": 16444458,
+      "adaptive": 51777250
+    },
+    {
+      "full": 2916250,
+      "trained": 10942459,
+      "adaptive": 38321875
+    },
+    {
+      "full": 2868708,
+      "trained": 9415416,
+      "adaptive": 36697000
+    },
+    {
+      "full": 2955292,
+      "trained": 10652083,
+      "adaptive": 50123500
+    },
+    {
+      "full": 4861833,
+      "trained": 22203916,
+      "adaptive": 71613000
+    },
+    {
+      "full": 3254459,
+      "trained": 10752209,
+      "adaptive": 50272000
+    },
+    {
+      "full": 3084458,
+      "trained": 9969042,
+      "adaptive": 38376208
+    },
+    {
+      "full": 2940291,
+      "trained": 10125042,
+      "adaptive": 38140958
+    },
+    {
+      "full": 3083375,
+      "trained": 10356666,
+      "adaptive": 39527292
+    },
+    {
+      "full": 3060958,
+      "trained": 11357041,
+      "adaptive": 48407916
+    },
+    {
+      "full": 3120167,
+      "trained": 11877500,
+      "adaptive": 42126750
+    },
+    {
+      "full": 3521292,
+      "trained": 11424458,
+      "adaptive": 45382416
+    },
+    {
+      "full": 3299584,
+      "trained": 11017792,
+      "adaptive": 40152875
+    },
+    {
+      "full": 4892166,
+      "trained": 11755667,
+      "adaptive": 63203250
+    },
+    {
+      "full": 3256792,
+      "trained": 10655250,
+      "adaptive": 50574125
+    }
+  ],
+  "ns_per_record": {
+    "full": {
+      "q1": 14.855231708280657,
+      "median": 15.408536464917825,
+      "q3": 16.842001817319847
+    },
+    "trained": {
+      "q1": 51.874479002054365,
+      "median": 54.03790198324905,
+      "q3": 57.23600713100505
+    },
+    "adaptive": {
+      "q1": 192.35812065423517,
+      "median": 224.11512326169407,
+      "q3": 249.0076964483249
+    }
+  },
+  "adaptive_over_trained_time": {
+    "q1": 3.595567933643582,
+    "median": 3.8495382003606764,
+    "q3": 4.468937404106461
+  }
+}
