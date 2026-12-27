@@ -16,6 +16,99 @@ const viewports = [
   { width: 820, height: 980 },
 ];
 
+// Exercise the rendered controls against the source CSV, independently of the
+// JSON export. Run inside Chrome once to avoid thousands of protocol calls.
+function checkRenderedRows({ name, header, rows }) {
+  const el = (id) => document.getElementById(id);
+  function change(id, value) {
+    const control = el(id);
+    control.value = String(value);
+    if (control.value !== String(value)) throw Error(id + " did not accept " + value);
+    control.dispatchEvent(
+      new Event(control.tagName === "SELECT" ? "change" : "input", { bubbles: true }),
+    );
+  }
+
+  function checkMixture(split, trials) {
+    change("sensor", split);
+    const positive = trials.filter((r) => r.xor_target === "1");
+    const negative = trials.filter((r) => r.xor_target === "0");
+    const rate = (rows, field, bit) => rows.filter((r) => r[field] === bit).length / rows.length;
+    const recalls = ["raw_direct_xor", "raw_dots_xor"].map((field) => [
+      rate(positive, field, "1"),
+      rate(negative, field, "0"),
+    ]);
+    for (let p = 0; p <= 100; p++) {
+      change("share", p);
+      const scores = recalls.map(([tp, tn]) => p * tp + (100 - p) * tn);
+      for (const [i, id] of ["directRate", "dotRate"].entries()) {
+        const actual = Number.parseFloat(el(id).textContent);
+        // The display rounds to two decimals. Allow either rounding at an exact tie.
+        if (!Number.isFinite(actual) || Math.abs(actual - scores[i]) > 0.0050001)
+          throw Error([split, p, id, actual, scores[i]].join(" "));
+      }
+      const expected = scores[0] > scores[1] ? "Direct" : "Dot model";
+      const answer = el("mixAnswer").textContent;
+      const constant = Math.max(p, 100 - p).toFixed(2) + "%";
+      if (!answer.startsWith(expected) || !answer.includes(constant))
+        throw Error(split + " at " + p + "% gave " + answer);
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth)
+        throw Error(split + " overflow at " + p + "%");
+    }
+  }
+
+  let traces = 0, jumps = 0, mixes = 0;
+  const data = rows.map((row) => Object.fromEntries(header.map((k, i) => [k, row[i]])));
+  const splits = name === "replication" ? ["replication"] : ["cube", "holdout"];
+  for (const split of splits) {
+    const trials = split === "replication" ? data : data.filter((r) => r.split === split);
+    if (split !== "cube") {
+      checkMixture(split, trials);
+      mixes += 101;
+    }
+    change("cohort", split);
+    for (const letter of new Set(trials.map((r) => r.letter))) {
+      change("scanLetter", letter);
+      const samples = trials.filter((r) => r.letter === letter);
+      const different = samples
+        .filter((r) => r.raw_direct_xor !== r.raw_dots_xor)
+        .map((r) => Number(r.repetition))
+        .sort((a, b) => a - b);
+      if (el("disagree").disabled !== (different.length === 0))
+        throw Error(split + " disagreement control on " + letter);
+      for (const r of samples) {
+        const index = Number(r.repetition);
+        const id = [split, letter, index].join(" ");
+        change("traceSample", index);
+        const actual = Array.from(el("traceGates").querySelectorAll("tbody tr"), (tr) =>
+          Array.from(tr.cells, (cell) => cell.textContent),
+        );
+        const expected = [
+          ["True", r.dot2 + ", " + r.dot4, r.xor_target, r.and_target],
+          ["Direct", "—", r.raw_direct_xor, r.raw_direct_and],
+          ["Dot model", r.raw_dot2 + ", " + r.raw_dot4, r.raw_dots_xor, r.raw_dots_and],
+        ];
+        if (JSON.stringify(actual) !== JSON.stringify(expected))
+          throw Error(id + " rendered incorrect decisions " + JSON.stringify(actual));
+        const verdict = (x) => (x === r.xor_target ? "Right" : "Wrong");
+        const summary = "Direct XOR — " + verdict(r.raw_direct_xor) +
+          ". Dot model XOR — " + verdict(r.raw_dots_xor) + ".";
+        if (!el("traceMessage").textContent.includes(summary))
+          throw Error(id + " rendered incorrect XOR verdicts");
+        traces++;
+        if (different.length) {
+          const next = different.find((j) => j > index) ?? different[0];
+          el("disagree").click();
+          if (Number(el("traceSample").value) !== next)
+            throw Error(id + " wrong next disagreement, expected " + next);
+          jumps++;
+        }
+      }
+    }
+  }
+  return { traces, jumps, mixes };
+}
+
 async function checkViewport(browser, viewport) {
   const { width } = viewport;
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, acceptDownloads: true });
@@ -280,6 +373,12 @@ async function checkViewport(browser, viewport) {
         .split(/\r?\n/)
         .map((r) => r.split(","));
       assert.equal(rows.length, n);
+      if (width === 320) {
+        const rendered = await page.evaluate(checkRenderedRows, { name, header, rows });
+        assert.equal(rendered.traces, n);
+        assert.equal(rendered.mixes, 101);
+        console.log(name + " displayed", rendered);
+      }
       for (const r of rows) {
         const [, , letter, index] = r;
         assert.equal(

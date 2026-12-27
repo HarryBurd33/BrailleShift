@@ -27,7 +27,7 @@ npm test --prefix verification
 node verification/dashboard.cjs https://harryburd33.github.io/BrailleShift/
 ```
 
-Set `CHROME_BIN` to use a specific Chrome or Chromium executable. The first test opens the generated local file. The second tests the deployed site against this checkout's predictions, so run it on the deployed revision. Both cover 320, 390, 820 and 1,366 pixel widths, keyboard focus, the class-mix control, every letter, disagreement navigation, timing and byte traces, export contents and browser errors. The suite runs an automated accessibility scan at the smallest and largest widths. Manual testing with assistive technology remains valuable.
+Set `CHROME_BIN` to use a specific Chrome or Chromium executable. The first test opens the generated local file. The second tests the deployed site against this checkout's predictions, so run it on the deployed revision. Both cover 320, 390, 820 and 1,366 pixel widths, keyboard focus, the class-mix control, every letter, disagreement navigation, timing and byte traces, export contents and browser errors. At 320 px the suite checks all 6,200 displayed prediction rows and all 202 slider settings against the CSV files. It also verifies the next disagreement from each eligible repetition, including wraparound. The suite runs an automated accessibility scan at the smallest and largest widths. Manual testing with assistive technology remains valuable.
 
 ## Rebuild from bundled data
 
@@ -38,4 +38,6 @@ python -m brailleshift.dashboard
 git diff --exit-code -- example docs
 ```
 
-The [workflow](../.github/workflows/tests.yml) runs offline data checks on Linux, macOS and Windows, and browser checks on Linux. Its manual run also downloads both tactile sources. It does not download the separately licensed Bristol data. Pages serves `docs/index.html` directly from main.
+## GitHub checks
+
+Pushes and pull requests trigger the [offline suite](../.github/workflows/tests.yml) on Linux, macOS and Windows plus the browser checks on Linux. The [manual run](https://github.com/HarryBurd33/BrailleShift/actions/workflows/tests.yml) runs the Python and C tests on Linux and downloads both tactile sources for the full reproduction. It can start independently of the platform matrix. Choose **Run workflow** on the desired branch to repeat it. No job downloads the separately licensed Bristol data. Pages serves `docs/index.html` directly from main.
