@@ -33,24 +33,52 @@ function checkRenderedRows({ name, header, rows }) {
     change("sensor", split);
     const positive = trials.filter((r) => r.xor_target === "1");
     const negative = trials.filter((r) => r.xor_target === "0");
-    const rate = (rows, field, bit) => rows.filter((r) => r[field] === bit).length / rows.length;
-    const recalls = ["raw_direct_xor", "raw_dots_xor"].map((field) => [
-      rate(positive, field, "1"),
-      rate(negative, field, "0"),
-    ]);
+    const methods = [
+      ["direct", "raw_direct"],
+      ["dot", "raw_dots"],
+      ["amount", "A_direct"],
+    ].map(([id, key]) => {
+      const xor = (r) => r[key + "_xor"] === r.xor_target;
+      const joint = trials.filter((r) => xor(r) && r[key + "_and"] === r.and_target);
+      return {
+        id,
+        hit: positive.filter(xor).length / positive.length,
+        reject: negative.filter(xor).length / negative.length,
+        joint: 100 * joint.length / trials.length,
+      };
+    });
+    function checkPercent(id, expected, p) {
+      const text = el(id).textContent;
+      // Accept rounding in either direction at an exact half hundredth.
+      if (!/^\d+\.\d{2}%$/.test(text) || Math.abs(parseFloat(text) - expected) > 0.0050001)
+        throw Error([split, p, id, text, expected].join(" "));
+    }
     for (let p = 0; p <= 100; p++) {
       change("share", p);
-      const scores = recalls.map(([tp, tn]) => p * tp + (100 - p) * tn);
-      for (const [i, id] of ["directRate", "dotRate"].entries()) {
-        const actual = Number.parseFloat(el(id).textContent);
-        // The display rounds to two decimals. Allow either rounding at an exact tie.
-        if (!Number.isFinite(actual) || Math.abs(actual - scores[i]) > 0.0050001)
-          throw Error([split, p, id, actual, scores[i]].join(" "));
-      }
+      const scores = methods.map(({ id, hit, reject, joint }) => {
+        const weighted = p * hit + (100 - p) * reject;
+        checkPercent(id + "Rate", weighted, p);
+        checkPercent(id + "Joint", joint, p);
+        // Match chart points to the labeled 0–100% x and 30–100% y axes.
+        const marker = el("mixPlot").querySelector(`g[data-series="${id}"]`);
+        const line = el("mixPlot").querySelector(`path[data-series="${id}"]`);
+        const point = marker.transform.baseVal.getItem(0).matrix;
+        const y = (rate) => 133 - (rate - 0.3) * 172;
+        if (Math.abs(point.e - (47 + 3.54 * p)) > 0.001 ||
+            Math.abs(point.f - y(weighted / 100)) > 0.001 ||
+            Math.abs(line.getPointAtLength(0).y - y(reject)) > 0.001 ||
+            Math.abs(line.getPointAtLength(line.getTotalLength()).y - y(hit)) > 0.001)
+          throw Error([split, p, id, "incorrect plot"].join(" "));
+        return weighted;
+      });
       const expected = scores[0] > scores[1] ? "Direct" : "Dot model";
       const answer = el("mixAnswer").textContent;
       const constant = Math.max(p, 100 - p).toFixed(2) + "%";
-      if (!answer.startsWith(expected) || !answer.includes(constant))
+      const fixed = p === 50 ? "either answer" : p > 50 ? "always yes" : "always no";
+      const gap = answer.match(/leads by (\d+\.\d{2}) points/);
+      if (!answer.startsWith("Among the two raw models, " + expected) ||
+          !gap || Math.abs(Number(gap[1]) - Math.abs(scores[0] - scores[1])) > 0.0050001 ||
+          !answer.includes(fixed + " scores " + constant) || el("fraction").textContent !== p + "%")
         throw Error(split + " at " + p + "% gave " + answer);
       if (document.documentElement.scrollWidth > document.documentElement.clientWidth)
         throw Error(split + " overflow at " + p + "%");
@@ -58,6 +86,7 @@ function checkRenderedRows({ name, header, rows }) {
   }
 
   let traces = 0, jumps = 0, mixes = 0;
+  const simultaneous = [];
   const data = rows.map((row) => Object.fromEntries(header.map((k, i) => [k, row[i]])));
   const splits = name === "replication" ? ["replication"] : ["cube", "holdout"];
   for (const split of splits) {
@@ -90,11 +119,26 @@ function checkRenderedRows({ name, header, rows }) {
         ];
         if (JSON.stringify(actual) !== JSON.stringify(expected))
           throw Error(id + " rendered incorrect decisions " + JSON.stringify(actual));
-        const verdict = (x) => (x === r.xor_target ? "Right" : "Wrong");
-        const summary = "Direct XOR — " + verdict(r.raw_direct_xor) +
-          ". Dot model XOR — " + verdict(r.raw_dots_xor) + ".";
-        if (!el("traceMessage").textContent.includes(summary))
-          throw Error(id + " rendered incorrect XOR verdicts");
+        const correct = (ok) => ok ? "right" : "wrong";
+        const verdicts = [["Direct", "raw_direct"], ["Dot model", "raw_dots"]].map(
+          ([label, model]) => {
+            const x = r[model + "_xor"] === r.xor_target;
+            const y = r[model + "_and"] === r.and_target;
+            return `${label} · XOR ${correct(x)}, AND ${correct(y)}, joint ${correct(x && y)}.`;
+          },
+        );
+        const warnings = [];
+        if (r.raw_dot2 !== r.dot2 && r.raw_dot4 !== r.dot4)
+          warnings.push("Both dot errors cancel in XOR.");
+        if (r.raw_direct_xor === "1" && r.raw_direct_and === "1")
+          warnings.push("The direct pair (1,1) is impossible.");
+        if (warnings.length === 2) simultaneous.push(id);
+        const message = el("traceMessage");
+        const lines = (selector) => Array.from(message.querySelectorAll(selector), (n) => n.textContent);
+        if (!message.textContent.startsWith(letter + " · " + index + " · ") ||
+            JSON.stringify(lines(".verdict")) !== JSON.stringify(verdicts) ||
+            JSON.stringify(lines(".warning")) !== JSON.stringify(warnings))
+          throw Error(id + " wrong verdicts or warnings: " + message.textContent);
         traces++;
         if (different.length) {
           const next = different.find((j) => j > index) ?? different[0];
@@ -106,7 +150,7 @@ function checkRenderedRows({ name, header, rows }) {
       }
     }
   }
-  return { traces, jumps, mixes };
+  return { traces, jumps, mixes, simultaneous };
 }
 
 async function checkViewport(browser, viewport) {
@@ -206,6 +250,10 @@ async function checkViewport(browser, viewport) {
     await page.keyboard.press("Enter");
     await page.waitForURL(new URL("#decoding", documentUrl).href);
     await expectText("mixAnswer", "5.06 points");
+    await expectText("mixScores", "Weighted XOR");
+    await expectText("mixScores", "Observed joint");
+    await expectText("amountRate", "71.58%");
+    await expectText("amountJoint", "30.45%");
     await page.locator("#observed").click();
     await expectText("mixAnswer", "5.65 points");
     await expectText("mixAnswer", "70.00%");
@@ -218,6 +266,10 @@ async function checkViewport(browser, viewport) {
       const rate = (tp, tn) => (100 * ((p * tp) / 600 + ((1 - p) * tn) / 1400)).toFixed(2) + "%";
       await expectText("directRate", rate(541, 492));
       await expectText("dotRate", rate(350, 796));
+      await expectText("amountRate", rate(511, 812));
+      await expectText("directJoint", "43.90%");
+      await expectText("dotJoint", "51.50%");
+      await expectText("amountJoint", "30.45%");
       await expectText("mixAnswer", weight > 40 ? "Direct" : "Dot model");
     }
     await page.locator("#balanced").click();
@@ -226,6 +278,10 @@ async function checkViewport(browser, viewport) {
     await page.selectOption("#sensor", "replication");
     await expectText("directRate", "68.36%");
     await expectText("dotRate", "60.62%");
+    await expectText("amountRate", "71.76%");
+    await expectText("directJoint", "56.70%");
+    await expectText("dotJoint", "69.80%");
+    await expectText("amountJoint", "60.30%");
     await expectText("mixAnswer", "7.74 points");
     await expectText("traceMessage", "Y");
     await page.locator("#observed").click();
@@ -233,6 +289,15 @@ async function checkViewport(browser, viewport) {
     await expectText("nScans", "100");
     await page.locator("#letterCompare button").first().click();
     await expectText("traceMessage", "V");
+    await page.locator("#showConflict").click();
+    assert.equal(await page.locator("#cohort").inputValue(), "cube");
+    assert.equal(await page.locator("#scanLetter").inputValue(), "H");
+    assert.equal(await page.locator("#traceSample").inputValue(), "67");
+    await expectText("traceMessage", "Direct · XOR right, AND wrong, joint wrong.");
+    await expectText("traceMessage", "Dot model · XOR right, AND right, joint right.");
+    await expectText("traceMessage", "Both dot errors cancel in XOR.");
+    await expectText("traceMessage", "The direct pair (1,1) is impossible.");
+    await checkLayout("both warnings");
     await page.selectOption("#sensor", "holdout");
     await page.locator("#balanced").click();
     const study = JSON.parse(await reference("decoding/results.json"));
@@ -377,6 +442,9 @@ async function checkViewport(browser, viewport) {
         const rendered = await page.evaluate(checkRenderedRows, { name, header, rows });
         assert.equal(rendered.traces, n);
         assert.equal(rendered.mixes, 101);
+        assert.deepEqual(rendered.simultaneous, name === "decoding" ? [
+          "cube H 67", "cube K 45", "cube K 52", "cube K 74", "cube K 147", "cube O 183",
+        ] : []);
         console.log(name + " displayed", rendered);
       }
       for (const r of rows) {

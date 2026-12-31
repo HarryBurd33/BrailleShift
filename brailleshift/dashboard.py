@@ -8,7 +8,7 @@ from urllib.parse import quote
 from .decoding import check_plan
 from .records import read_predictions
 from . import replication
-from .scorecard import load_rows, scorecard
+from .scorecard import check_scan_audit, load_rows, scorecard
 
 ROOT = Path(__file__).resolve().parents[1]
 ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
@@ -40,15 +40,33 @@ def timing_study(folder):
     return data
 
 
+def _unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate field in decoder results.json.")
+    return fields
+
+
 def decoder_study(folder, *, repeat=False):
     if repeat:
         replication.check_plan()
     else:
         check_plan()
-    data = json.loads((folder / "results.json").read_text(encoding="utf-8"))
+    data = json.loads(
+        (folder / "results.json").read_text(encoding="utf-8"),
+        object_pairs_hook=_unique_fields,
+    )
+    check_scan_audit(
+        data.get("audit") if isinstance(data, dict) else None,
+        repetitions=100 if repeat else 200,
+    )
     rows = load_rows(folder / "predictions.csv", replication=repeat)
     compute = replication.scorecard if repeat else scorecard
-    if compute(rows, data["audit"]) != data:
+    expected = compute(rows, {"duplicate_rows": 0, "shared_traces": 0})
+    # Python equality treats False as zero and True as one. Keep JSON types.
+    if json.dumps(expected, sort_keys=True, allow_nan=False) != json.dumps(
+        data, sort_keys=True, allow_nan=False
+    ):
         raise ValueError("Decoding predictions disagree with results.json.")
     # Each four-character string holds a direct decision and two estimated dots.
     columns = ["raw_direct_xor", "raw_direct_and", "raw_dot2", "raw_dot4"]
@@ -88,7 +106,8 @@ def cpu_sample():
         "in one warm, in-memory Apple M3 benchmark. Reading the full packet was fastest.</p>"
         f'<p class="tiny">The ratio is the median of {sample["rounds"]} paired rounds using a C11 reader. '
         "This measures batch throughput on one CPU. It excludes acquisition and data transfer. "
-        '<a href="https://github.com/HarryBurd33/BrailleShift/tree/main/native">Inspect the C code and timings ↗</a></p></div>'
+        '<a href="https://github.com/HarryBurd33/BrailleShift/tree/main/native">C code and timings ↗</a> · '
+        '<a href="https://github.com/HarryBurd33/BrailleShift/blob/main/native/embedded.md">Board and meter protocol ↗</a></p></div>'
     )
 
 
@@ -142,7 +161,13 @@ def build(pilot, icub, decoding=ROOT / "decoding", repeat=ROOT / "replication"):
     )
     for marker, replacement in replacements:
         page = insert(page, marker, replacement)
-    return page
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()
+    return (
+        page
+        + "\n<!-- Original software only. The data and reports retain their own terms.\n"
+        + license_text
+        + "\n-->\n"
+    )
 
 
 def main():

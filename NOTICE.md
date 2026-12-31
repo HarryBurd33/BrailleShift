@@ -16,4 +16,8 @@ Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (2025). *Tactile Brai
 
 ## Software and provenance
 
-This is an AI-assisted research project. The included benchmark, tests, independent numerical checks, figures and documentation were prepared with OpenAI Codex. This release grants no separate open-source license for the original code and prose. The data terms above apply to the respective source material. The combined dashboard contains Bristol-derived information. Preserve its attribution and non-commercial terms. No software license can relicense the third-party data. The repository does not contain a copy of the prior reanalysis code, a live-tissue interface or personal chat records.
+The [MIT license](LICENSE) applies to BrailleShift's original software only. This includes the Python, C, JavaScript and test code and the original software portions of the dashboard templates. Retain the copyright and permission notice with copies or substantial portions of that software. Dependencies retain their own licenses.
+
+The MIT grant excludes the research prose, third-party materials, source data, derived numbers, tables, figures and reports. The [matched refits](docs/matched.md) and [frozen transfer](docs/frozen-transfer.md) use both IIT datasets. Keep their CC BY 4.0 credits. The combined dashboard contains Bristol-derived information. Preserve its attribution and non-commercial terms when distributing the combined file. Access to the software does not change those terms.
+
+OpenAI Codex assisted with the analysis code, tests, independent numerical checks, figures and documentation. The repository contains no prior reanalysis code, live-tissue interface or private chat records.

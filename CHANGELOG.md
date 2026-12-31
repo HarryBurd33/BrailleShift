@@ -1,5 +1,12 @@
 # BrailleShift changelog
 
+## 1.2.0
+
+- Added exploratory [matched refits](docs/matched.md) and [frozen transfer](docs/frozen-transfer.md), with per-scan decisions, fixed local plans and alternate numerical checks. Both reuse earlier recordings. The original study files and verdicts are unchanged.
+- Added the 12-feature control and observed joint accuracy to the dashboard. The inspector now reports both gates and both warnings when they occur together. Tightened input audits and browser checks.
+- Added an [offline decision lab](docs/decision-lab.md), a [future session schedule and scorer](docs/new-sessions.md) and an [embedded C workload and energy analyzer](native/embedded.md). Neither physical experiment has been run.
+- Applied [MIT](LICENSE) to original software only. See [NOTICE](NOTICE.md) for data, reports and reuse boundaries.
+
 ## 1.1.0
 
 - Published the [ten-letter plan](docs/holdout-plan.md) and [100 Hz replication plan](docs/replication-plan.md) before their respective test runs. Both comparisons found a reversal between ordinary and balanced XOR accuracy. Both failed the specified improvement criterion.

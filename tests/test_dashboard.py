@@ -66,6 +66,40 @@ class DashboardChecks(unittest.TestCase):
                         "".join(row[k] for k in columns),
                     )
 
+    def test_followup_claims_against_saved_rows(self):
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+        def calls(dataset, letters, truth):
+            with (ROOT / dataset / "predictions.csv").open(
+                encoding="utf-8", newline=""
+            ) as stream:
+                rows = [
+                    row
+                    for row in csv.DictReader(stream)
+                    if row.get("hz", "100") == "100" and row["letter"] in letters
+                ]
+            self.assertEqual(len(rows), 100 * len(letters))
+            self.assertTrue(all(int(row["dot4"]) == truth for row in rows))
+            return sum(int(row["raw_dot4"]) for row in rows)
+
+        before = calls("replication", "XY", 1)
+        after = calls("matched", "XY", 1)
+        alarms = calls("matched", "O", 0)
+        self.assertIn(f"{before} of 200</strong> X and Y", page)
+        self.assertIn(f"{after} of 200</strong>", page)
+        self.assertIn(f"{alarms} false alarms on O", page)
+        self.assertIn(f"rose from {before} to {after}", readme)
+        self.assertIn(f"False alarms on O reached {alarms}%", readme)
+        scores = json.loads(
+            (ROOT / "transfer/results.json").read_text(encoding="utf-8")
+        )["comparisons"]
+        for direction in ("40_to_100", "100_to_40"):
+            gap = scores[direction + "_A_direct"]["balanced_gap"]
+            self.assertLess(gap, 0)
+            self.assertIn(f"<strong>{-100 * gap:.2f} points</strong>", page)
+            self.assertIn(f"{-100 * gap:.2f} points", readme)
+
     def test_figure_and_reported_counts(self):
         svg = comparison(self.data)
         ElementTree.fromstring(svg)
