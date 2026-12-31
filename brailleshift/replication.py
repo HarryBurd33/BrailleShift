@@ -16,6 +16,7 @@ from .scorecard import (
     HOLDOUT,
     REPLICATION_ARMS,
     REPLICATION_VIEWS,
+    check_scan_audit,
     sensitivity,
     summarize,
     validate,
@@ -45,6 +46,7 @@ def split(labels, reps):
 
 
 def scorecard(rows, audit):
+    check_scan_audit(audit, repetitions=100)
     validate(rows, replication=True)
     held = summarize(rows, REPLICATION_ARMS, REPLICATION_VIEWS)
     models = held["models"]

@@ -58,6 +58,8 @@ def replay(archive):
     raw = scans.reshape(len(scans), -1)
     unique, ids = np.unique(raw, axis=0, return_inverse=True)
     overlap = np.intersect1d(ids[train], ids[test])
+    if len(unique) != len(raw) or len(overlap):
+        raise ValueError("Duplicate or shared 100 Hz scan in the pinned archive.")
     print(
         f"Exact duplicates beyond first among 2,600 scans: {len(raw) - len(unique)}. "
         f"Distinct scans in both partitions: {len(overlap)}."

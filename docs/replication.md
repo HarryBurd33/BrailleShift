@@ -59,6 +59,10 @@ At 100 Hz, the dot model got both target dots right on 698 scans, only dot 2 wro
 
 This is evidence about two training procedures and two public recording sets. The recording length, hardware, repetition count, sample rate and number of fitted weights changed together. The experiment does not isolate any one change or evaluate frozen weights on a different sensor. The same three letters are positives in both tests. The 3,000 test scans do not constitute 3,000 independent letter designs.
 
+## Follow-up
+
+The [matched letter study](matched.md) tested the dot-6 observation under new training splits. The [frozen transfer check](frozen-transfer.md) applied the 12-feature models from each set to the other without refitting. Both analyses reuse the two archives.
+
 ## Verification
 
 From the repository root, after the [quick start](../README.md#reproduce-the-results), run `python verification/reproduce.py --with-v2`. The [V2.1 loader](../extensions/icub_v2.py) checks file size and SHA-256 before interpreting static descriptors and numeric buffers. No pickle objects execute. No robot-state, perturbation or timestamp channels enter the models. All 2,600 alphabet scans were finite and distinct. Every train and test key was present exactly once.

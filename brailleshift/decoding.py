@@ -199,6 +199,14 @@ def publish(folder, rows, report, notice):
     )
 
 
+def compare_release(expected, generated):
+    for file in ("predictions.csv", "results.json", "NOTICE.txt"):
+        if (expected / file).read_text(encoding="utf-8") != (
+            generated / file
+        ).read_text(encoding="utf-8"):
+            raise ValueError(f"Replay differs in {expected / file}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)

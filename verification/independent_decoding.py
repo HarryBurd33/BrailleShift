@@ -115,6 +115,8 @@ def replay(archive):
         sorted=np.sort(scans, axis=1).reshape(len(scans), -1),
     )
     unique, scan_id = np.unique(inputs["raw"], axis=0, return_inverse=True)
+    if len(unique) != len(labels):
+        raise ValueError("Duplicate 40 Hz scan in the pinned archive.")
     print(
         f"Exact duplicate scans beyond the first occurrence: {len(labels) - len(unique)}"
     )
@@ -128,7 +130,7 @@ def replay(archive):
             raise ValueError(f"Invalid split for {held}")
         overlap = np.intersect1d(scan_id[train], scan_id[test])
         if len(overlap):
-            print(
+            raise ValueError(
                 f"{held}: {len(overlap)} identical scan patterns across train and test"
             )
         for name, x in inputs.items():

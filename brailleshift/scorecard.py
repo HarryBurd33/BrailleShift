@@ -238,7 +238,27 @@ def sensitivity(models, letters):
     )
 
 
+def check_scan_audit(audit, *, repetitions):
+    """Check the full A–Z input cohort, including the unseen training rows at 100 Hz."""
+    if not isinstance(audit, dict) or set(audit) != {"duplicate_rows", "shared_traces"}:
+        raise ValueError("Expected exactly two scan audit fields.")
+    duplicates, shared = audit["duplicate_rows"], audit["shared_traces"]
+    if type(duplicates) is not int or type(shared) is not int:
+        raise ValueError("Scan audit counts must be integers.")
+    total = len(ascii_uppercase) * repetitions
+    # Each shared trace consumes at least one duplicate row and one unique ID.
+    if not 0 <= duplicates < total or not 0 <= shared <= min(
+        duplicates, total - duplicates, len(HOLDOUT) * repetitions
+    ):
+        raise ValueError("Inconsistent scan audit counts.")
+    # Both studies pin a single archive by hash. Predictions alone cannot
+    # establish trace identity. Full archive reproduction checks this invariant.
+    if duplicates or shared:
+        raise ValueError("Unexpected duplicate or shared trace in pinned scan audit.")
+
+
 def scorecard(rows, audit):
+    check_scan_audit(audit, repetitions=200)
     validate(rows)
     report = dict(
         source=NOTICE,

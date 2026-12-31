@@ -176,6 +176,18 @@ def main() -> None:
             print(
                 "PASS: all 12,000 prediction bits on the 1,000 new 100 Hz test scans matched."
             )
+            for study in ("matched", "transfer"):
+                run_python(
+                    "-m",
+                    f"brailleshift.{study}",
+                    archive,
+                    source,
+                    "--check",
+                    ROOT / study,
+                )
+            print(
+                "PASS: exploratory refits and frozen transfer replayed on both archives."
+            )
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"iCub reproduction failed: {exc}\n")
 

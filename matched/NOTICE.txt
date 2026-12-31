@@ -1,0 +1,5 @@
+Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (IIT), 2022. Tactile Braille Letters Dataset. CC BY 4.0. https://doi.org/10.5281/zenodo.7050094
+Simon F. Müller-Cleve and Istituto Italiano di Tecnologia (IIT). Tactile Braille Letters Dataset V2.1. CC BY 4.0. https://doi.org/10.5281/zenodo.13841759
+License https://creativecommons.org/licenses/by/4.0/
+Exploratory refits on different training letters. No original recordings included.
+Derived dot and gate predictions and summaries by BrailleShift.

@@ -1,0 +1,492 @@
+{
+  "plan_sha256": "0956cf81c71e863ee7b67cb2d81d836b7cd84ce6470442e80d1efc080d888590",
+  "n": 4800,
+  "archives": {
+    "40": {
+      "source": "Simon F. M\u00fcller-Cleve and Istituto Italiano di Tecnologia (IIT), 2022. Tactile Braille Letters Dataset. CC BY 4.0. https://doi.org/10.5281/zenodo.7050094",
+      "archive_sha256": "e1b3baf315dc25f74cce201da139ca18ddf42991a8f4feb4dc2944c1badf1d5d",
+      "audit": {
+        "duplicate_rows": 0,
+        "shared_traces": {
+          "KMUX": 0,
+          "ONZY": 0,
+          "ABCF": 0,
+          "EHDG": 0
+        }
+      },
+      "matched": {
+        "n": 1600,
+        "conflicts_by_truth": {
+          "00": 3,
+          "10": 52,
+          "01": 0
+        },
+        "models": {
+          "raw_direct": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 232,
+            "tn": 542,
+            "xor_correct": 774,
+            "xor": 0.48375,
+            "joint_correct": 546,
+            "joint": 0.34125,
+            "invalid": 55,
+            "positive_recall": 0.29,
+            "negative_recall": 0.6775,
+            "balanced_xor": 0.48375
+          },
+          "and_priority": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 180,
+            "tn": 545,
+            "xor_correct": 725,
+            "xor": 0.453125,
+            "joint_correct": 546,
+            "joint": 0.34125,
+            "invalid": 0,
+            "positive_recall": 0.225,
+            "negative_recall": 0.68125,
+            "balanced_xor": 0.453125
+          },
+          "xor_priority": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 232,
+            "tn": 542,
+            "xor_correct": 774,
+            "xor": 0.48375,
+            "joint_correct": 598,
+            "joint": 0.37375,
+            "invalid": 0,
+            "positive_recall": 0.29,
+            "negative_recall": 0.6775,
+            "balanced_xor": 0.48375
+          },
+          "raw_dots": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 327,
+            "tn": 444,
+            "xor_correct": 771,
+            "xor": 0.481875,
+            "joint_correct": 538,
+            "joint": 0.33625,
+            "invalid": 0,
+            "positive_recall": 0.40875,
+            "negative_recall": 0.555,
+            "balanced_xor": 0.48187500000000005
+          },
+          "A_direct": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 291,
+            "tn": 569,
+            "xor_correct": 860,
+            "xor": 0.5375,
+            "joint_correct": 594,
+            "joint": 0.37125,
+            "invalid": 2,
+            "positive_recall": 0.36375,
+            "negative_recall": 0.71125,
+            "balanced_xor": 0.5375000000000001
+          }
+        },
+        "dot4_by_family": {
+          "KMUX": {
+            "down": {
+              "positives": 200,
+              "negatives": 200,
+              "tp": 197,
+              "fp": 144,
+              "sensitivity": 0.985,
+              "fpr": 0.72
+            },
+            "up": {
+              "positives": 200,
+              "negatives": 200,
+              "tp": 179,
+              "fp": 112,
+              "sensitivity": 0.895,
+              "fpr": 0.56
+            },
+            "sensitivity_gap": -0.08999999999999997
+          },
+          "ONZY": {
+            "down": {
+              "positives": 200,
+              "negatives": 200,
+              "tp": 188,
+              "fp": 37,
+              "sensitivity": 0.94,
+              "fpr": 0.185
+            },
+            "up": {
+              "positives": 200,
+              "negatives": 200,
+              "tp": 172,
+              "fp": 62,
+              "sensitivity": 0.86,
+              "fpr": 0.31
+            },
+            "sensitivity_gap": -0.07999999999999996
+          }
+        },
+        "dot4_pooled": {
+          "down": {
+            "positives": 400,
+            "negatives": 400,
+            "tp": 385,
+            "fp": 181,
+            "sensitivity": 0.9625,
+            "fpr": 0.4525
+          },
+          "up": {
+            "positives": 400,
+            "negatives": 400,
+            "tp": 351,
+            "fp": 174,
+            "sensitivity": 0.8775,
+            "fpr": 0.435
+          },
+          "sensitivity_gap": -0.08500000000000008
+        },
+        "lower_in_both": true
+      },
+      "balanced": {
+        "n": 1600,
+        "conflicts_by_truth": {
+          "00": 0,
+          "10": 41,
+          "01": 64
+        },
+        "models": {
+          "raw_direct": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 329,
+            "tn": 531,
+            "xor_correct": 860,
+            "xor": 0.5375,
+            "joint_correct": 662,
+            "joint": 0.41375,
+            "invalid": 105,
+            "positive_recall": 0.41125,
+            "negative_recall": 0.66375,
+            "balanced_xor": 0.5375
+          },
+          "and_priority": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 288,
+            "tn": 595,
+            "xor_correct": 883,
+            "xor": 0.551875,
+            "joint_correct": 726,
+            "joint": 0.45375,
+            "invalid": 0,
+            "positive_recall": 0.36,
+            "negative_recall": 0.74375,
+            "balanced_xor": 0.551875
+          },
+          "xor_priority": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 329,
+            "tn": 531,
+            "xor_correct": 860,
+            "xor": 0.5375,
+            "joint_correct": 703,
+            "joint": 0.439375,
+            "invalid": 0,
+            "positive_recall": 0.41125,
+            "negative_recall": 0.66375,
+            "balanced_xor": 0.5375
+          },
+          "raw_dots": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 408,
+            "tn": 564,
+            "xor_correct": 972,
+            "xor": 0.6075,
+            "joint_correct": 928,
+            "joint": 0.58,
+            "invalid": 0,
+            "positive_recall": 0.51,
+            "negative_recall": 0.705,
+            "balanced_xor": 0.6074999999999999
+          },
+          "A_direct": {
+            "n": 1600,
+            "positives": 800,
+            "negatives": 800,
+            "tp": 432,
+            "tn": 398,
+            "xor_correct": 830,
+            "xor": 0.51875,
+            "joint_correct": 508,
+            "joint": 0.3175,
+            "invalid": 4,
+            "positive_recall": 0.54,
+            "negative_recall": 0.4975,
+            "balanced_xor": 0.51875
+          }
+        }
+      }
+    },
+    "100": {
+      "source": "Simon F. M\u00fcller-Cleve and Istituto Italiano di Tecnologia (IIT). Tactile Braille Letters Dataset V2.1. CC BY 4.0. https://doi.org/10.5281/zenodo.13841759",
+      "archive_sha256": "7d87b845eec7fb141453a7500afc686866818f28ce856ee1fde4cd5521661d20",
+      "audit": {
+        "duplicate_rows": 0,
+        "shared_traces": {
+          "KMUX": 0,
+          "ONZY": 0,
+          "ABCF": 0,
+          "EHDG": 0
+        }
+      },
+      "matched": {
+        "n": 800,
+        "conflicts_by_truth": {
+          "00": 0,
+          "10": 1,
+          "01": 0
+        },
+        "models": {
+          "raw_direct": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 38,
+            "tn": 372,
+            "xor_correct": 410,
+            "xor": 0.5125,
+            "joint_correct": 255,
+            "joint": 0.31875,
+            "invalid": 1,
+            "positive_recall": 0.095,
+            "negative_recall": 0.93,
+            "balanced_xor": 0.5125000000000001
+          },
+          "and_priority": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 37,
+            "tn": 372,
+            "xor_correct": 409,
+            "xor": 0.51125,
+            "joint_correct": 255,
+            "joint": 0.31875,
+            "invalid": 0,
+            "positive_recall": 0.0925,
+            "negative_recall": 0.93,
+            "balanced_xor": 0.51125
+          },
+          "xor_priority": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 38,
+            "tn": 372,
+            "xor_correct": 410,
+            "xor": 0.5125,
+            "joint_correct": 256,
+            "joint": 0.32,
+            "invalid": 0,
+            "positive_recall": 0.095,
+            "negative_recall": 0.93,
+            "balanced_xor": 0.5125000000000001
+          },
+          "raw_dots": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 392,
+            "tn": 326,
+            "xor_correct": 718,
+            "xor": 0.8975,
+            "joint_correct": 685,
+            "joint": 0.85625,
+            "invalid": 0,
+            "positive_recall": 0.98,
+            "negative_recall": 0.815,
+            "balanced_xor": 0.8975
+          },
+          "A_direct": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 107,
+            "tn": 388,
+            "xor_correct": 495,
+            "xor": 0.61875,
+            "joint_correct": 435,
+            "joint": 0.54375,
+            "invalid": 0,
+            "positive_recall": 0.2675,
+            "negative_recall": 0.97,
+            "balanced_xor": 0.61875
+          }
+        },
+        "dot4_by_family": {
+          "KMUX": {
+            "down": {
+              "positives": 100,
+              "negatives": 100,
+              "tp": 100,
+              "fp": 0,
+              "sensitivity": 1.0,
+              "fpr": 0.0
+            },
+            "up": {
+              "positives": 100,
+              "negatives": 100,
+              "tp": 99,
+              "fp": 14,
+              "sensitivity": 0.99,
+              "fpr": 0.14
+            },
+            "sensitivity_gap": -0.010000000000000009
+          },
+          "ONZY": {
+            "down": {
+              "positives": 100,
+              "negatives": 100,
+              "tp": 100,
+              "fp": 91,
+              "sensitivity": 1.0,
+              "fpr": 0.91
+            },
+            "up": {
+              "positives": 100,
+              "negatives": 100,
+              "tp": 100,
+              "fp": 1,
+              "sensitivity": 1.0,
+              "fpr": 0.01
+            },
+            "sensitivity_gap": 0.0
+          }
+        },
+        "dot4_pooled": {
+          "down": {
+            "positives": 200,
+            "negatives": 200,
+            "tp": 200,
+            "fp": 91,
+            "sensitivity": 1.0,
+            "fpr": 0.455
+          },
+          "up": {
+            "positives": 200,
+            "negatives": 200,
+            "tp": 199,
+            "fp": 15,
+            "sensitivity": 0.995,
+            "fpr": 0.075
+          },
+          "sensitivity_gap": -0.0050000000000000044
+        },
+        "lower_in_both": false
+      },
+      "balanced": {
+        "n": 800,
+        "conflicts_by_truth": {
+          "00": 0,
+          "10": 36,
+          "01": 61
+        },
+        "models": {
+          "raw_direct": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 362,
+            "tn": 250,
+            "xor_correct": 612,
+            "xor": 0.765,
+            "joint_correct": 576,
+            "joint": 0.72,
+            "invalid": 97,
+            "positive_recall": 0.905,
+            "negative_recall": 0.625,
+            "balanced_xor": 0.765
+          },
+          "and_priority": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 326,
+            "tn": 311,
+            "xor_correct": 637,
+            "xor": 0.79625,
+            "joint_correct": 637,
+            "joint": 0.79625,
+            "invalid": 0,
+            "positive_recall": 0.815,
+            "negative_recall": 0.7775,
+            "balanced_xor": 0.7962499999999999
+          },
+          "xor_priority": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 362,
+            "tn": 250,
+            "xor_correct": 612,
+            "xor": 0.765,
+            "joint_correct": 612,
+            "joint": 0.765,
+            "invalid": 0,
+            "positive_recall": 0.905,
+            "negative_recall": 0.625,
+            "balanced_xor": 0.765
+          },
+          "raw_dots": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 387,
+            "tn": 345,
+            "xor_correct": 732,
+            "xor": 0.915,
+            "joint_correct": 732,
+            "joint": 0.915,
+            "invalid": 0,
+            "positive_recall": 0.9675,
+            "negative_recall": 0.8625,
+            "balanced_xor": 0.915
+          },
+          "A_direct": {
+            "n": 800,
+            "positives": 400,
+            "negatives": 400,
+            "tp": 318,
+            "tn": 253,
+            "xor_correct": 571,
+            "xor": 0.71375,
+            "joint_correct": 441,
+            "joint": 0.55125,
+            "invalid": 54,
+            "positive_recall": 0.795,
+            "negative_recall": 0.6325,
+            "balanced_xor": 0.71375
+          }
+        }
+      }
+    }
+  }
+}
