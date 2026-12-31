@@ -16,6 +16,13 @@ encoded_tactile_stimulation_parameters.csv
 .env.*
 *.bundle
 *.log
+# Generated board inputs contain derived Bristol records.
+bs_workload.h
+*.o
+*.elf
+*.uf2
+*.hex
+*.su
 
 # Browser regression suite
 node_modules/

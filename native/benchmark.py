@@ -89,8 +89,7 @@ def library():
         yield lib
 
 
-@contextmanager
-def prepare(lib, heads, plans):
+def model_values(heads, plans):
     if len(heads) != 2 or any(len(h) != 25 for h in heads):
         raise ValueError("Expected two heads of 25 integers")
     values = [operator.index(w) for h in heads for w in h]
@@ -102,7 +101,13 @@ def prepare(lib, heads, plans):
         if len(order) != 3 * k:
             raise ValueError("Incorrect schedule length")
         slots[48 * k : 48 * k + len(order)] = bytes(operator.index(b) for b in order)
-    ptr = lib.bs_create((ct.c_int64 * 50)(*values), bytes(slots))
+    return values, bytes(slots)
+
+
+@contextmanager
+def prepare(lib, heads, plans):
+    values, slots = model_values(heads, plans)
+    ptr = lib.bs_create((ct.c_int64 * 50)(*values), slots)
     if not ptr:
         raise ValueError("Invalid native model, schedule or allocation failure")
     try:
@@ -123,28 +128,37 @@ def reference(row, heads, plans):
     return packet, expected
 
 
-def bristol(lib, stack, folder):
+def bristol_folds(folder):
+    """Share the exact training folds and checked Python answers between targets."""
     views, *_ = data.load(folder)
     labels, x = restrict(views["response"])
     counts = x.astype(np.int64)
     if not np.array_equal(x, counts):
         raise ValueError("Replay requires integer counts")
     y = model.gates(model.bits(labels))
-    rows, answers = [], []
+    folds = []
     for _, train, test in model.splits(labels, model.PRIMARY):
         heads = edge.quantize(model.fit(x[train], labels[train], y[train]))
         plans, _ = schedules(x[train], heads)
-        ptr = stack.enter_context(prepare(lib, heads, plans))
-        for row in counts[test]:
-            packet, expected = reference(row, heads, plans)
-            rows.append(Trial(ptr, packet, len(packet)))
-            answers.append(expected)
-    expected = [bytes(col) for col in zip(*answers)]
-    totals = tuple(sum(code >> 2 for code in col) for col in expected)
-    if len(rows) != 791 or totals != EXPECTED_BYTES:
+        records = [reference(row, heads, plans) for row in counts[test]]
+        folds.append((heads, plans, records))
+    answers = [codes for _, _, records in folds for _, codes in records]
+    totals = tuple(sum(code >> 2 for code in col) for col in zip(*answers))
+    if len(folds) != 4 or len(answers) != 791 or totals != EXPECTED_BYTES:
         raise RuntimeError(
-            f"Unexpected Bristol replay: {len(rows)} trials, {totals} bytes"
+            f"Unexpected Bristol replay: {len(answers)} trials, {totals} bytes"
         )
+    return folds
+
+
+def bristol(lib, stack, folder):
+    rows, answers = [], []
+    for heads, plans, records in bristol_folds(folder):
+        ptr = stack.enter_context(prepare(lib, heads, plans))
+        for packet, codes in records:
+            rows.append(Trial(ptr, packet, len(packet)))
+            answers.append(codes)
+    expected = [bytes(col) for col in zip(*answers)]
     return (Trial * len(rows))(*rows), expected
 
 

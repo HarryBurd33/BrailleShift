@@ -1,6 +1,8 @@
 /* Exact two-head inference on 24 unsigned 16-bit counts in bit planes. */
 #include "reader.h"
+#ifndef BS_STATIC_MODEL
 #include <stdlib.h>
+#endif
 
 struct bs_model {
     int64_t bias[2];
@@ -46,6 +48,13 @@ static int prepare(bs_model *m, const int64_t *heads, const uint8_t *plans) {
     return 1;
 }
 
+#ifdef BS_STATIC_MODEL
+const bs_model *bs_load(const int64_t heads[50], const uint8_t plans[17 * 48]) {
+    static bs_model model;
+    model = (bs_model){0};
+    return heads && plans && prepare(&model, heads, plans) ? &model : NULL;
+}
+#else
 bs_model *bs_create(const int64_t heads[50], const uint8_t plans[17 * 48]) {
     bs_model *m = calloc(1, sizeof *m);
     if (!m || !heads || !plans || !prepare(m, heads, plans)) {
@@ -58,6 +67,7 @@ bs_model *bs_create(const int64_t heads[50], const uint8_t plans[17 * 48]) {
 void bs_free(bs_model *model) {
     free(model);
 }
+#endif
 
 size_t bs_model_bytes(void) {
     return sizeof(bs_model);

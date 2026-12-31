@@ -23,6 +23,13 @@ load, compiler, cache state and workload can change the result. The test
 does not measure single-record latency, acquisition, transfer, physical memory
 traffic or energy.
 
+## Measure on an embedded target
+
+The [embedded replay and meter protocol](embedded.md) use one static model,
+the same 791 records and a GPIO marker around each batch. The portable C
+workload has passed a host replay and a Cortex-M3 compile check. **Board
+timing and energy remain unmeasured.**
+
 ## Repeat from the repository root
 
 Use Python 3.12, NumPy and a C11 compiler (`cc`, or set `CC` to a Clang or GCC
